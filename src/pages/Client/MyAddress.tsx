@@ -1,8 +1,11 @@
+import UserForm from "../../components/Client/UserProfilecomponent/UserForm";
 
 function MyAddress() {
   return (
-    <div>MyAddress</div>
-  )
+    <section>
+      <UserForm />
+    </section>
+  );
 }
 
-export default MyAddress
+export default MyAddress;

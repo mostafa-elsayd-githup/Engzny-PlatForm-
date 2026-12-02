@@ -5,10 +5,12 @@ import RegisterPage from "../pages/auth/RegisterPage";
 import { adminRouter } from "./AdminRoutes";
 import { workerRouter } from "./WorkerRoutes";
 import { clientRoutes } from "./ClientRoutes";
+import ServiceDetails from "../pages/ServiceDetails";
 export const router = createBrowserRouter([
   { path: "/", element: <LandingPage /> },
   { path: "/login", element: <LoginPage /> },
   { path: "/register", element: <RegisterPage /> },
+  { path: "/serviceDetails", element: <ServiceDetails /> },
   ...adminRouter,
   ...workerRouter,
   ...clientRoutes

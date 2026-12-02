@@ -15,44 +15,44 @@ import { Link } from "react-router";
 import type { Category, Service } from "../../Types/LandingPageType/Services";
 
 function Services() {
-  const services = useMemo<Service[]>(() => [
-    {
-      id: 1,
-      title: "صيانة الأجهزة المنزلية",
-      description: "صيانة وإصلاح جميع الأجهزة المنزلية بأفضل جودة.",
-      category: "الصيانة",
-      price: "يبدأ من 150 ج.م",
-      rating: "4.9",
-      provider: "أحمد للصيانة",
-      icon: Wrench,
-      color: "#10b981",
-      bg: "#10b9811a",
-    },
-    {
-      id: 2,
-      title: "أعمال السباكة المنزلية",
-      description: "حل جميع مشاكل السباكة والتركيبات المنزلية.",
-      category: "السباكة",
-      price: "يبدأ من 100 ج.م",
-      rating: "4.8",
-      provider: "محمد السباك",
-      icon: Droplets,
-      color: "#38bdf8",
-      bg: "#38bdf81a",
-    },
-    {
-      id: 3,
-      title: "تركيب وصيانة الكهرباء",
-      description: "خدمات كهربائية آمنة وسريعة لجميع المنازل.",
-      category: "الكهرباء",
-      price: "يبدأ من 120 ج.م",
-      rating: "5.0",
-      provider: "كهربائي محترف",
-      icon: Zap,
-      color: "#fbbf24",
-      bg: "#fbbf241a",
-    },
-  ], []);
+  const services = useMemo<Service[]>(
+    () => [
+      {
+        title: "صيانة الأجهزة المنزلية",
+        description: "صيانة وإصلاح جميع الأجهزة المنزلية بأفضل جودة.",
+        category: "الصيانة",
+        price: "يبدأ من 150 ج.م",
+        rating: "4.9",
+        provider: "أحمد للصيانة",
+        icon: Wrench,
+        color: "#10b981",
+        bg: "#10b9811a",
+      },
+      {
+        title: "أعمال السباكة المنزلية",
+        description: "حل جميع مشاكل السباكة والتركيبات المنزلية.",
+        category: "السباكة",
+        price: "يبدأ من 100 ج.م",
+        rating: "4.8",
+        provider: "محمد السباك",
+        icon: Droplets,
+        color: "#38bdf8",
+        bg: "#38bdf81a",
+      },
+      {
+        title: "تركيب وصيانة الكهرباء",
+        description: "خدمات كهربائية آمنة وسريعة لجميع المنازل.",
+        category: "الكهرباء",
+        price: "يبدأ من 120 ج.م",
+        rating: "5.0",
+        provider: "كهربائي محترف",
+        icon: Zap,
+        color: "#fbbf24",
+        bg: "#fbbf241a",
+      },
+    ],
+    [],
+  );
 
   const categories: Category[] = [
     {
@@ -144,7 +144,7 @@ function Services() {
                 onClick={() => setSelectedCategory(category)}
                 className={`rounded-full px-5 py-2.5 text-xs font-bold transition ${
                   selectedCategory === category
-                    ? "bg-(--BrandEmerald-Color) text-[#071b15] shadow-lg shadow-emerald-500/20"
+                    ? "bg-(--BrandEmerald-Color) text-black/70 shadow-lg shadow-emerald-500/20"
                     : "border border-(--border-color)/15 bg-white text-(--text-muted) hover:border-(--BrandEmerald-Color) hover:text-(--BrandEmerald-Color)"
                 }`}
               >
@@ -154,9 +154,9 @@ function Services() {
           )}
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredServices.map((service) => (
+          {filteredServices.map((service, index) => (
             <article
-              key={service.id}
+              key={index}
               className="group overflow-hidden rounded-3xl border border-(--border-color)/10 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-slate-300/40"
             >
               <div className="relative flex h-48 items-center justify-center overflow-hidden bg-slate-50">

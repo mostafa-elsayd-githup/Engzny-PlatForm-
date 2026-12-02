@@ -6,11 +6,13 @@ import { adminRouter } from "./AdminRoutes";
 import { workerRouter } from "./WorkerRoutes";
 import { clientRoutes } from "./ClientRoutes";
 import ServiceDetails from "../pages/ServiceDetails";
+import NotFoundPage from "../pages/NotFoundPage";
 export const router = createBrowserRouter([
   { path: "/", element: <LandingPage /> },
   { path: "/login", element: <LoginPage /> },
   { path: "/register", element: <RegisterPage /> },
   { path: "/serviceDetails", element: <ServiceDetails /> },
+  { path: "*", element: <NotFoundPage /> },
   ...adminRouter,
   ...workerRouter,
   ...clientRoutes

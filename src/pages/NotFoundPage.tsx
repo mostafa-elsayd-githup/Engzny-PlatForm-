@@ -10,7 +10,7 @@ function NotFoundPage() {
       <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-(--BrandEmerald-Color)/10 blur-[120px]" />
       <div className="pointer-events-none absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-(--Brand-Emerald-Dark)/10 blur-[120px]" />
       <div className="relative z-10 mx-auto w-full max-w-2xl text-center">
-        <div className="relative mx-auto mb-8 flex h-25 w-25 md:h-28 md:w-28 items-center justify-center rounded-4xl border border-(--BrandEmerald-Color)/20 bg-(--BrandEmerald-Color)/10 shadow-[var(--shadow)] sm:h-32 sm:w-32">
+        <div className="relative mx-auto mb-8 flex h-25 w-25 md:h-28 md:w-28 items-center justify-center rounded-4xl border border-(--BrandEmerald-Color)/20 bg-(--BrandEmerald-Color)/10 shadow-(--shadow) sm:h-32 sm:w-32">
           <SearchX
             size={55}
             strokeWidth={1.4}
@@ -50,7 +50,7 @@ function NotFoundPage() {
           {" "}
           <button
             onClick={() => navigate("/")}
-            className="flex items-center justify-center gap-2 rounded-xl bg-(--BrandEmerald-Color) px-7 py-3.5 text-sm font-bold text-white shadow-[var(--shadow)] transition-all duration-300 hover:bg-(--Brand-Emerald-Dark) hover:-translate-y-1 active:scale-95"
+            className="flex items-center justify-center gap-2 rounded-xl bg-(--BrandEmerald-Color) px-7 py-3.5 text-sm font-bold text-white shadow-(--shadow) transition-all duration-300 hover:bg-(--Brand-Emerald-Dark) hover:-translate-y-1 active:scale-95"
           >
             <Home size={18} />
             العودة للرئيسية

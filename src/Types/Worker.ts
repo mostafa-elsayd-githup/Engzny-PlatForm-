@@ -1,3 +1,5 @@
+import type { LucideIcon } from "lucide-react";
+
 export interface WorkerCardProps {
   name?: string;
   specialty?: string;
@@ -6,4 +8,9 @@ export interface WorkerCardProps {
   rating?: number;
   status?: "متاح" | "مشغول" | "غير متاح";
   avatarChar?: string;
+}
+export interface WorkerFormInputType {
+  lable: string;
+  icon: LucideIcon;
+  placeholder: string;
 }

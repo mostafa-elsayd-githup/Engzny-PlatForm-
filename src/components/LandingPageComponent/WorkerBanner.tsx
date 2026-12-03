@@ -1,4 +1,5 @@
 import { ArrowLeft, Users } from "lucide-react";
+import { Link } from "react-router";
 
 function WorkerBanner() {
   return (
@@ -18,12 +19,12 @@ function WorkerBanner() {
             انضم لمجتمع مقدمي الخدمات على انجزني، واعرض خدماتك وخلي العملاء
             يوصلولك بسهولة.
           </p>
-          <a
-            href="/register"
+          <Link
+            to="/joinAsworker"
             className="inline-flex items-center gap-3 rounded-xl bg-(--BrandEmerald-Color) px-8 py-4 text-sm font-bold text-black shadow-xl shadow-emerald-500/20 transition hover:-translate-y-1 hover:bg-(--Brand-Emerald-Dark)"
           >
             ابدأ كمقدم خدمة <ArrowLeft size={17} />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

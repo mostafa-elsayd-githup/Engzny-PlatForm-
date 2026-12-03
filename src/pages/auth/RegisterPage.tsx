@@ -1,5 +1,14 @@
 import { useState } from "react";
-import { Eye, EyeOff, Lock, Mail, User, MapPin, UserPlus } from "lucide-react";
+import {
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  User,
+  MapPin,
+  UserPlus,
+  Loader,
+} from "lucide-react";
 import { Link } from "react-router";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import type {
@@ -8,11 +17,13 @@ import type {
 } from "../../Types/authFormInputs";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RegisterSchema } from "../../Schema/authSchema/RegisterFormValidation";
+import { useRegisterHook } from "../../Hooks/auth/RegisterHook";
 function RegisterPage() {
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const {
     register,
     handleSubmit,
+    reset,
     formState: { errors },
   } = useForm<registerInputs>({ resolver: zodResolver(RegisterSchema) });
   const errorsMessage: FormErrorMessages<registerInputs> = {
@@ -21,8 +32,11 @@ function RegisterPage() {
     password: errors.password?.message,
     address: errors.address?.message,
   };
-  const onSubmit: SubmitHandler<registerInputs> = async (data) => {
-    console.log(data);
+  const { mutate, isPending } = useRegisterHook();
+  const onSubmit: SubmitHandler<registerInputs> = (data) => {
+    mutate(data, {
+      onSuccess: () => reset(),
+    });
   };
   return (
     <div className="min-h-screen bg-(--bg-canvas) text-(--text-primary) flex items-center justify-center p-4">
@@ -160,8 +174,14 @@ function RegisterPage() {
               style={{ boxShadow: "var(--shadow)" }}
               className="w-full bg-(--BrandEmerald-Color) hover:bg-(--Brand-Emerald-Dark) text-(--text-primary) font-extrabold py-2.5 rounded-2xl text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
-              <UserPlus className="w-4 h-4" />
-              <span>إنشاء الحساب</span>
+              {isPending ? (
+                <Loader size={20} className="animate-spin" />
+              ) : (
+                <>
+                  <UserPlus className="w-4 h-4" />
+                  <span>إنشاء الحساب</span>
+                </>
+              )}
             </button>
           </div>
         </form>

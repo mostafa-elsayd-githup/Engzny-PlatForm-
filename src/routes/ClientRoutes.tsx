@@ -8,22 +8,34 @@ export const clientRoutes: RouteTypeprops[] = [
   {
     path: "client",
     element: <ClientLayout />,
-    children: ([
+    children: [
       {
         index: true,
         element: <NewOrderPage />,
-        handle: { title: "اختر خدمة الصيانة واطلب فنياً الآن" },
+        handle: {
+          title: "اختر خدمة الصيانة واطلب فنياً الآن",
+          requiresAuth: true,
+          roles: ["client"],
+        },
       },
       {
         path: "MyOrdersPage",
         element: <MyOrdersPage />,
-        handle: { title: "سجل طلباتي ومتابعة الفني المباشرة" },
+        handle: {
+          title: "سجل طلباتي ومتابعة الفني المباشرة",
+          requiresAuth: true,
+          roles: ["client"],
+        },
       },
       {
         path: "MyAddress",
         element: <MyAddress />,
-        handle: { title: "بيانات العميل والعناوين المحفوظة" },
+        handle: {
+          title: "بيانات العميل والعناوين المحفوظة",
+          requiresAuth: true,
+          roles: ["client"],
+        },
       },
-    ]),
+    ],
   },
 ];

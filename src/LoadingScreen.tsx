@@ -3,7 +3,7 @@ import {
   logoFrameStyle,
   spinnerRingStyle,
   type AuthLoadingScreenProps,
-} from "./utils/landingPageCSSproperties";
+} from "./utils/loadingScreenCSSproperties";
 
 export default function AuthLoadingScreen({
   label = "جاري التحقق من الصلاحيات...",

@@ -1,6 +1,8 @@
+import type { LucideIcon } from "lucide-react";
+
 export interface PlatformStatisticsPropType {
   id: number;
-  icon: React.ReactNode;
+  icon: LucideIcon;
   someTitle?: string;
   mainTitle: string;
   rating: string;

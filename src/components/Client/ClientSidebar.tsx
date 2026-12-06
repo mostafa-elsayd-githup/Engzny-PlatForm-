@@ -1,32 +1,14 @@
 import { NavLink } from "react-router";
-import { HomeIcon, ListCheck, LogOut, MapPin } from "lucide-react";
-import type { navBarList } from "../../Types/SidBar";
+import { Loader, LogOut } from "lucide-react";
 import { useContext } from "react";
 import SidebarContext from "../../context/contextStore";
+import { useLogout } from "../../Hooks/auth/useLogout";
+import { navList } from "../../utils/Arrays/client/Sidebar";
 
 function ClientSidebar() {
-  const navList: navBarList[] = [
-    {
-      id: 1,
-      path: "/client",
-      namePage: "طلب خدمه جديده",
-      icon: <HomeIcon size={20} className="inline ml-2" />,
-    },
-    {
-      id: 2,
-      path: "/client/MyOrdersPage",
-      namePage: "طلباتى ومتابعة",
-      icon: <ListCheck size={20} className="inline ml-2" />,
-    },
-    {
-      id: 3,
-      path: "/client/MyAddress",
-      namePage: "عناوينى وبياناتى",
-      icon: <MapPin size={20} className="inline ml-2" />,
-    },
-  ];
-  const isOpen = useContext(SidebarContext)?.isOpen;
 
+  const isOpen = useContext(SidebarContext)?.isOpen;
+  const { mutate: logout, isPending } = useLogout();
   return (
     <section
       className={`duration-200 p-4 bg-(--card-surface) transition-transform ${isOpen ? "translate-x-72 absolute" : "translate-x-0"} lg:translate-x-0 lg:static`}
@@ -36,7 +18,7 @@ function ClientSidebar() {
           <img src="/platformLogo.png" alt="logo" />
           <div className="flex flex-col items-start gap-2">
             <h3 className="text-xs md:text-sm bg-(--Brand-Emerald-Dark) px-2 rounded-2xl">
-             Client
+              Client
             </h3>
             <p className="text-[10px] w-24 block">خدمات الصيانة المنزلية</p>
           </div>
@@ -54,7 +36,7 @@ function ClientSidebar() {
                       `text-xs py-1 px-2 leading-5 md:py-2 md:px-4 md:text-lg rounded-2xl block transition-all ${isActive ? "bg-(--BrandEmerald-Color) text-black  shadow-(--shadow)" : "hover:bg-(--card-surface) "}`
                     }
                   >
-                    {item.icon}
+                    <item.icon className="inline ml-2" />
                     {item.namePage}
                   </NavLink>
                 </li>
@@ -68,10 +50,20 @@ function ClientSidebar() {
               </span>
               <h2 className="text-xs md:text-lg">مصطفى السيد</h2>
             </div>
-            <button className="bg-(--bg-canvas) w-full py-2 px-2 rounded-2xl text-xs  border-(--border-color) flex items-center justify-center gap-4 cursor-pointer">
-              <span>تسجيل خروج</span>
-              <LogOut size={12} className="inline ml-2 md:hidden" />
-              <LogOut size={20} className="hidden ml-2 md:block" />
+            <button
+              onClick={() => logout()}
+              disabled={isPending}
+              className="bg-(--bg-canvas) w-full py-2 px-2 rounded-2xl text-xs  border-(--border-color) flex items-center justify-center gap-4 cursor-pointer hover:bg-[#b01c1c] duration-150 transition-all"
+            >
+              {isPending ? (
+                <Loader size={20} className="animate-spin" />
+              ) : (
+                <>
+                  <span>تسجيل خروج</span>
+                  <LogOut size={12} className="inline ml-2 md:hidden" />
+                  <LogOut size={20} className="hidden ml-2 md:block" />
+                </>
+              )}
             </button>
           </div>
         </div>

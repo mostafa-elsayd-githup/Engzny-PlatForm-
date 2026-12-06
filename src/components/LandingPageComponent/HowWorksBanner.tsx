@@ -1,26 +1,7 @@
-import { CheckCircle2, MessageCircle, Search } from "lucide-react";
+import { steps } from "../../utils/Arrays/landingPageBanner";
 
 function HowWorksBanner() {
-  const steps = [
-    {
-      number: "01",
-      title: "اختار الخدمة",
-      description: "تصفح الخدمات المتاحة واختار الخدمة المناسبة لاحتياجاتك.",
-      icon: Search,
-    },
-    {
-      number: "02",
-      title: "تواصل مع مقدم الخدمة",
-      description: "شوف تفاصيل الخدمة وتواصل مع مقدمها بسهولة.",
-      icon: MessageCircle,
-    },
-    {
-      number: "03",
-      title: "اطلب خدمتك",
-      description: "حدد احتياجاتك واتفق على التفاصيل وابدأ طلبك.",
-      icon: CheckCircle2,
-    },
-  ];
+
   return (
     <section id="how-it-works" className="mx-auto max-w-7xl px-5 py-24 lg:px-8">
       <div className="mx-auto mb-14 max-w-xl text-center">

@@ -1,47 +1,15 @@
 import { NavLink } from "react-router";
-import {
-  Layers2,
-  LayoutPanelLeft,
-  LogOut,
-  TrendingUp,
-  Users2,
-} from "lucide-react";
-import type { navBarList } from "../../Types/SidBar";
+import { LogOut } from "lucide-react";
 import { useContext } from "react";
 import SidebarContext from "../../context/contextStore";
+import { navList } from "../../utils/Arrays/client/Sidebar";
 
 function AdminSidebar() {
-const navList: navBarList[] = [
-  {
-    id: 1,
-    path: "/admin",
-    namePage: "إدارة الطلبات والشبكة",
-    icon: <LayoutPanelLeft size={20} className="inline ml-2" />,
-  },
-  {
-    id: 2,
-    path: "/admin/worker",
-    namePage: "إدارة الفنيين",
-    icon: <Users2 size={20} className="inline ml-2" />,
-  },
-  {
-    id: 3,
-    path: "/admin/services",
-    namePage: "كتالوج الخدمات والأسعار",
-    icon: <Layers2 size={20} className="inline ml-2" />,
-  },
-  {
-    id: 4,
-    path: "/admin/financials",
-    namePage: "التقارير والماليات",
-    icon: <TrendingUp size={20} className="inline ml-2" />,
-  },
-];
   const isOpen = useContext(SidebarContext)?.isOpen;
 
   return (
     <section
-      className={`duration-200 p-4 bg-(--card-surface) transition-transform ${isOpen ? "translate-x-72 absolute": "translate-x-0"} lg:translate-x-0 lg:static`}
+      className={`duration-200 p-4 bg-(--card-surface) transition-transform ${isOpen ? "translate-x-72 absolute" : "translate-x-0"} lg:translate-x-0 lg:static`}
     >
       <div className="w-30 md:w-60">
         <div className="w-30 flex flex-col md:flex-row items-center ">
@@ -66,7 +34,7 @@ const navList: navBarList[] = [
                       `text-xs py-1 px-2 leading-5 md:py-2 md:px-4 md:text-lg rounded-2xl block transition-all ${isActive ? "bg-(--BrandEmerald-Color) text-black  shadow-(--shadow)" : "hover:bg-(--card-surface) "}`
                     }
                   >
-                    {item.icon}
+                    <item.icon className="inline ml-2" />
                     {item.namePage}
                   </NavLink>
                 </li>

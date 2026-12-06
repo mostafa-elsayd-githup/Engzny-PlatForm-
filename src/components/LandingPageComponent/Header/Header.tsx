@@ -1,13 +1,10 @@
 import { ArrowLeft, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { DropDownMenu } from "../../../utils/Arrays/mainHeader";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const DropDownMenu: { sec: string; title: string }[] = [
-    { sec: "#home", title: "الرئيسية" },
-    { sec: "#services", title: "الخدمات" },
-    { sec: "#how-it-works", title: " كيف تعمل المنصة؟" },
-  ];
+
   return (
     <header className="fixed top-0 z-50 w-full bg-(--bg-canvas)/60 backdrop-blur-xl">
       <nav className="mx-auto flex h-19 max-w-7xl items-center justify-between px-5 lg:px-8">

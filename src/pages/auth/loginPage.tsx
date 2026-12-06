@@ -1,10 +1,14 @@
 import { useState } from "react";
-import { Eye, EyeOff, Lock, Mail, LogIn } from "lucide-react";
+import { Eye, EyeOff, Lock, Mail, LogIn, Loader } from "lucide-react";
 import { Link } from "react-router";
 import { useForm, type SubmitHandler } from "react-hook-form";
-import type {FormErrorMessages,LoginFormInputs} from "../../Types/authFormInputs";
+import type {
+  FormErrorMessages,
+  LoginFormInputs,
+} from "../../Types/authFormInputs";
 import { loginSchema } from "../../Schema/authSchema/LoginFormVaildation";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useLoginHook } from "../../Hooks/auth/useLogin";
 function LoginPage() {
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const {
@@ -16,8 +20,9 @@ function LoginPage() {
     email: errors.email?.message,
     password: errors.password?.message,
   };
+  const { mutate: Login, isPending } = useLoginHook();
   const onSubmit: SubmitHandler<LoginFormInputs> = async (data) => {
-    console.log(data);
+    Login(data);
   };
   return (
     <div className="min-h-screen bg-(--bg-canvas) text-(--text-primary) flex items-center justify-center p-4">
@@ -106,8 +111,14 @@ function LoginPage() {
               style={{ boxShadow: "var(--shadow)" }}
               className="w-full bg-(--BrandEmerald-Color) hover:bg-(--Brand-Emerald-Dark) text-(--text-primary) font-extrabold py-2.5 rounded-2xl text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
             >
-              <LogIn className="w-4 h-4" />
-              <span>دخول</span>
+              {isPending ? (
+                <Loader size={20} className="animate-spin" />
+              ) : (
+                <>
+                  <LogIn className="w-4 h-4" />
+                  <span>دخول</span>
+                </>
+              )}
             </button>
           </div>
         </form>

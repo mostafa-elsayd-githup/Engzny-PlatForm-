@@ -9,12 +9,13 @@ export const sginUp = async (data: registerInputs) => {
     email,
     password,
   });
-
+  
   const token = authData?.access_token ?? authData?.session?.access_token;
-
+  const userId = authData?.user.id;
   const { data: profileData } = await api.post(
     "/profiles",
     {
+      id: userId,
       email,
       fullName,
       address,

@@ -17,7 +17,7 @@ import type {
 } from "../../Types/authFormInputs";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RegisterSchema } from "../../Schema/authSchema/RegisterFormValidation";
-import { useRegisterHook } from "../../Hooks/auth/RegisterHook";
+import { useRegisterHook } from "../../Hooks/auth/UseRegisterHook";
 function RegisterPage() {
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const {

@@ -16,7 +16,6 @@ export const sginUp = async (data: registerInputs) => {
     "/profiles",
     {
       id: userId,
-      email,
       fullName,
       address,
     },

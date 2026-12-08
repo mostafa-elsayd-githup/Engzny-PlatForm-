@@ -1,34 +1,41 @@
 import {
-  UserRound,
-  Mail,
-  LockKeyhole,
   Wrench,
   MapPin,
   ArrowLeft,
   ShieldCheck,
   UserPlus,
+  Loader,
 } from "lucide-react";
-import type { WorkerFormInputType } from "../../../Types/Worker";
+import type {
+  WorkerFormType,
+  WorkerRegisterPayload,
+} from "../../../Types/Worker";
 import { Link } from "react-router";
-
+import { useForm, type SubmitHandler } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { WorkerSchema } from "../../../Schema/authSchema/WorkerForm";
+import { FormInput } from "../../../utils/Arrays/Worker/WorlerForm";
+import { useSginupWorker } from "../../../Hooks/useSginUpWorker/useSginUpWorker";
 function WorkerForm() {
-  const FormInput: WorkerFormInputType[] = [
-    {
-      lable: "الاسم كامل",
-      icon: UserRound,
-      placeholder: "أدخل اسمك بالكامل",
-    },
-    {
-      lable: " البريد الإلكتروني",
-      icon: Mail,
-      placeholder: "mostafa@email.com",
-    },
-    {
-      lable: "كلمة المرور",
-      icon: LockKeyhole,
-      placeholder: "أدخل كلمة المرور",
-    },
-  ];
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<WorkerFormType>({ resolver: zodResolver(WorkerSchema) });
+
+  const { mutate: sginup, isPending } = useSginupWorker();
+
+  const onSubmit: SubmitHandler<WorkerFormType> = (data) => {
+    const payload: WorkerRegisterPayload = {
+      ...data,
+      role: "worker",
+      is_verified: true,
+      bio: "",
+      active: false,
+      inviteToken: "7718b2ae-ecfc-44d1-9258-14bc26749ff1",
+    };
+    sginup(payload);
+  };
   return (
     <section className="order-1 lg:order-2">
       <div className="overflow-hidden rounded-[28px] border border-(--border-color) bg-(--card-surface) shadow-2xl shadow-black/10">
@@ -41,10 +48,13 @@ function WorkerForm() {
             املأ البيانات التالية لإنشاء حسابك والبدء في تقديم خدماتك.
           </p>
         </div>
-        <form className="space-y-6 p-6 sm:p-9 text-start">
-          {FormInput.map((input) => (
-            <div className="flex flex-col gap-2">
-              <label htmlFor="provider-name" className="text-sm font-bold">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          className="space-y-6 p-6 sm:p-9 text-start"
+        >
+          {FormInput.map((input, index) => (
+            <div key={index} className="flex flex-col gap-2">
+              <label htmlFor={input.htmlFor} className="text-sm font-bold">
                 {input.lable}
               </label>
               <div className="relative">
@@ -53,13 +63,19 @@ function WorkerForm() {
                   className="absolute right-4 top-1/2 -translate-y-1/2 text-whie"
                 />
                 <input
-                  id="provider-name"
-                  type="text"
-                  name="name"
+                  id={input.htmlFor}
+                  {...register(input.inputNmae)}
+                  type={input.inputType}
+                  required
                   placeholder={input.placeholder}
                   className="w-full rounded-xl border border-(--border-color) bg-(--bg-canvas) py-3.5 pe-12 px-12 text-sm text-(--text-primary) outline-none transition placeholder:text-(--text-muted) focus:border-(--BrandEmerald-Color) focus:ring-2 focus:ring-(--BrandEmerald-Color)/10"
                 />
               </div>
+              {errors[input.inputNmae]?.message && (
+                <p className="text-xs text-(--error-color)">
+                  {errors[input.inputNmae]?.message}
+                </p>
+              )}
             </div>
           ))}
           <div className="flex flex-col gap-2">
@@ -73,6 +89,7 @@ function WorkerForm() {
               />
               <select
                 id="provider-specialty"
+                {...register("specialty")}
                 name="specialty"
                 defaultValue=""
                 className="w-full appearance-none rounded-xl border border-(--border-color) bg-(--bg-canvas) py-3.5 pe-12 ps-10 text-sm text-(--text-primary) outline-none transition focus:border-(--BrandEmerald-Color) focus:ring-2 focus:ring-(--BrandEmerald-Color)/10"
@@ -94,6 +111,11 @@ function WorkerForm() {
                 className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-(--text-muted)"
               />
             </div>
+            {errors.specialty?.message && (
+              <p className="text-xs text-(--error-color)">
+                {errors.specialty?.message}
+              </p>
+            )}
           </div>
           <div className="flex flex-col gap-2">
             <label htmlFor="provider-city" className="text-sm font-bold">
@@ -106,6 +128,7 @@ function WorkerForm() {
               />
               <select
                 id="provider-city"
+                {...register("city")}
                 name="city"
                 defaultValue=""
                 className="w-full appearance-none rounded-xl border border-(--border-color) bg-(--bg-canvas) py-3.5 pe-12 ps-10 text-sm text-(--text-primary) outline-none transition focus:border-(--BrandEmerald-Color) focus:ring-2 focus:ring-(--BrandEmerald-Color)/10"
@@ -128,20 +151,34 @@ function WorkerForm() {
                 className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-(--text-muted)"
               />
             </div>
+            {errors.city?.message && (
+              <p className="text-xs text-(--error-color)">
+                {errors.city?.message}
+              </p>
+            )}
           </div>
           <button
             type="submit"
-            className="group mt-3 flex w-full items-center justify-center gap-3 rounded-xl bg-(--BrandEmerald-Color) px-5 py-4 text-sm font-bold text-white shadow-(--shadow) transition-all duration-300 hover:-translate-y-1 hover:bg-(--Brand-Emerald-Dark) active:scale-[0.98]"
+            className="group mt-3 flex w-full items-center justify-center gap-3 rounded-xl bg-(--BrandEmerald-Color) px-5 py-4 text-sm font-bold text-white shadow-(--shadow) transition-all duration-300 hover:-translate-y-1 hover:bg-(--Brand-Emerald-Dark) active:scale-[0.98] cursor-pointer"
           >
-            إنشاء حساب مقدم خدمة
-            <ArrowLeft
-              size={18}
-              className="transition-transform duration-300 group-hover:-translate-x-1"
-            />
+            {isPending ? (
+              <Loader size={20} className="animate-spin" />
+            ) : (
+              <>
+                إنشاء حساب مقدم خدمة
+                <ArrowLeft
+                  size={18}
+                  className="transition-transform duration-300 group-hover:-translate-x-1"
+                />
+              </>
+            )}
           </button>
           <p className="pt-2 text-center text-sm text-(--text-muted) hover:underline">
             لديك حساب بالفعل؟
-            <Link to="/login" className="mr-1 cursor-pointer font-bold text-(--BrandEmerald-Color) transition hover:text-(--Brand-Emerald-Dark)">
+            <Link
+              to="/login"
+              className="mr-1 cursor-pointer font-bold text-(--BrandEmerald-Color) transition hover:text-(--Brand-Emerald-Dark)"
+            >
               تسجيل الدخول
             </Link>
           </p>

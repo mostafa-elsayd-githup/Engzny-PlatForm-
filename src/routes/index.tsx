@@ -7,15 +7,19 @@ import { workerRouter } from "./WorkerRoutes";
 import { clientRoutes } from "./ClientRoutes";
 import ServiceDetails from "../pages/ServiceDetails";
 import NotFoundPage from "../pages/NotFoundPage";
-import JoinAsWorker from "../pages/worker/JoinAsWorker";
+import ProtectedRoute from "./ProtectedRoute";
+import JoinAsWorkerForm from "../pages/worker/JoinAsWorkerForm";
+import ContactUsWithWhatsApp from "../pages/worker/ContactUsWithWhatsApp";
 export const router = createBrowserRouter([
   { path: "/", element: <LandingPage /> },
   { path: "/login", element: <LoginPage /> },
   { path: "/register", element: <RegisterPage /> },
   { path: "/serviceDetails", element: <ServiceDetails /> },
-  { path: "/joinAsworker", element: <JoinAsWorker/> },
+  { path: "/ContactUsWithWhatsApp", element: <ContactUsWithWhatsApp /> },
+  { path: "/JoinAsWorkerForm", element: <JoinAsWorkerForm /> },
+  {
+    element: <ProtectedRoute />,
+    children: [...adminRouter, ...workerRouter, ...clientRoutes],
+  },
   { path: "*", element: <NotFoundPage /> },
-  ...adminRouter,
-  ...workerRouter,
-  ...clientRoutes,
 ]);

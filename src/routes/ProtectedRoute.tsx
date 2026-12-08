@@ -34,12 +34,13 @@ export default function ProtectedRoute() {
   if (!requiresAuth) {
     return <Outlet />;
   }
-  if (!token || !userRole) {
+  if (!token) {
     return <Navigate to="/login" replace />;
   }
   if (isLoading && !userRole) {
     return <AuthLoadingScreen />;
   }
+  if (!userRole) return <Navigate to="/login" replace />;
   const allowedRoles = handle?.roles ?? [];
   if (allowedRoles.length > 0 && !allowedRoles.includes(userRole)) {
     const fallbackRoute =

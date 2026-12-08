@@ -1,12 +1,12 @@
 import { NavLink } from "react-router";
-import { LogOut } from "lucide-react";
+import { Loader, LogOut } from "lucide-react";
 import { useContext } from "react";
 import SidebarContext from "../../context/contextStore";
 import { navList } from "../../utils/Arrays/client/Sidebar";
-
+import { useLogout } from "../../Hooks/auth/useLogout";
 function AdminSidebar() {
   const isOpen = useContext(SidebarContext)?.isOpen;
-
+  const { mutate: LogOutBtn, isPending } = useLogout();
   return (
     <section
       className={`duration-200 p-4 bg-(--card-surface) transition-transform ${isOpen ? "translate-x-72 absolute" : "translate-x-0"} lg:translate-x-0 lg:static`}
@@ -48,10 +48,19 @@ function AdminSidebar() {
               </span>
               <h2 className="text-xs md:text-lg">مصطفى السيد</h2>
             </div>
-            <button className="bg-(--bg-canvas) w-full py-2 px-2 rounded-2xl text-xs  border-(--border-color) flex items-center justify-center gap-4 cursor-pointer">
-              <span>تسجيل خروج</span>
-              <LogOut size={12} className="inline ml-2 md:hidden" />
-              <LogOut size={20} className="hidden ml-2 md:block" />
+            <button
+              onClick={() => LogOutBtn()}
+              className="bg-(--bg-canvas) w-full py-2 px-2 rounded-2xl text-xs  border-(--border-color) flex items-center justify-center gap-4 cursor-pointer hover:bg-[#b01c1c] duration-150 transition-all"
+            >
+              {isPending ? (
+                <Loader size={20} className="animate-spin" />
+              ) : (
+                <>
+                  <span>تسجيل خروج</span>
+                  <LogOut size={12} className="inline ml-2 md:hidden" />
+                  <LogOut size={20} className="hidden ml-2 md:block" />
+                </>
+              )}
             </button>
           </div>
         </div>

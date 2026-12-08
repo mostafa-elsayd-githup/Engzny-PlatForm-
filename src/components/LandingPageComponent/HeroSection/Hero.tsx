@@ -39,7 +39,7 @@ function Hero() {
             اكتشف الخدمات <ArrowLeft size={17} />
           </a>
           <Link
-            to="/joinAsworker"
+            to="/ContactUsWithWhatsApp"
             className="flex w-full items-center justify-center gap-2 rounded-xl border border-(--border-color) px-7 py-4 text-sm font-semibold text-white transition hover:bg-white/10 sm:w-auto"
           >
             انضم كمقدم خدمة <Users size={17} />

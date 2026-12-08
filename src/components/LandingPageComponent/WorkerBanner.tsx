@@ -20,7 +20,7 @@ function WorkerBanner() {
             يوصلولك بسهولة.
           </p>
           <Link
-            to="/joinAsworker"
+            to="/ContactUsWithWhatsApp"
             className="inline-flex items-center gap-3 rounded-xl bg-(--BrandEmerald-Color) px-8 py-4 text-sm font-bold text-black shadow-xl shadow-emerald-500/20 transition hover:-translate-y-1 hover:bg-(--Brand-Emerald-Dark)"
           >
             ابدأ كمقدم خدمة <ArrowLeft size={17} />

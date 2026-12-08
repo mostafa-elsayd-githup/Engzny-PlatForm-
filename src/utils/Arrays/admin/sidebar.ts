@@ -1,7 +1,7 @@
 import { Layers2, LayoutPanelLeft, TrendingUp, Users2 } from "lucide-react";
 import type { navBarList } from "../../../Types/SidBar"
 
-export const navList: navBarList[] = [
+export const adminNavList: navBarList[] = [
   {
     id: 1,
     path: "/admin",

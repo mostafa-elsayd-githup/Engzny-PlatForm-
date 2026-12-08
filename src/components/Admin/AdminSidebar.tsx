@@ -2,8 +2,8 @@ import { NavLink } from "react-router";
 import { Loader, LogOut } from "lucide-react";
 import { useContext } from "react";
 import SidebarContext from "../../context/contextStore";
-import { navList } from "../../utils/Arrays/client/Sidebar";
 import { useLogout } from "../../Hooks/auth/useLogout";
+import { adminNavList } from "../../utils/Arrays/admin/sidebar";
 function AdminSidebar() {
   const isOpen = useContext(SidebarContext)?.isOpen;
   const { mutate: LogOutBtn, isPending } = useLogout();
@@ -25,7 +25,7 @@ function AdminSidebar() {
         <div className="flex flex-col items-start gap-10 justify-between h-screen">
           <nav className="w-full">
             <ul className="flex flex-col text-start gap-10">
-              {navList.map((item) => (
+              {adminNavList.map((item) => (
                 <li key={item.id}>
                   <NavLink
                     to={item.path}

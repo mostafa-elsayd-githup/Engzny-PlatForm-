@@ -28,6 +28,6 @@ export const sginUp = async (data: registerInputs) => {
   );
   return {
     token,
-    role: profileData.role ?? "client",
+    role: profileData[0].role ?? "client",
   };
 };

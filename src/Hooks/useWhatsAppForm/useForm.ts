@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { WhatsAppForm } from "../../services/workerApplication/WhatsAppForm";
+import { WhatsAppForm } from "../../services/worker/workerApplication/WhatsAppForm";
 import { WHATSAPP_NUMBER } from "../../utils/Arrays/Worker/JoinAsWorkerArrays";
 import { getFriendlyErrorMessage } from "../../utils/apiErrorHandler";
 import ErrorMessage from "../../utils/ToastMessage/ErrorMessage";

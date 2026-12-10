@@ -1,26 +1,67 @@
 import { Cog } from "lucide-react";
+import { useService } from "../../../Hooks/admin/useAddService/useService";
+import type { ServiceItem } from "../../../Types/admin/AddServiceFormType";
+import { FormatPrice } from "../../../utils/FormatPrice";
+import { ServiceCardSkeleton } from "../../UI/CardSkeleton";
+import EditBtn from "./addNewService/EditBtn";
 
 function ServicesCards() {
+  const { data, isLoading } = useService();
+  if (isLoading) return <ServiceCardSkeleton count={5} />;
   return (
-    <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2">
-      <div className="bg-(--bg-canvas) border border-(--border-color) hover:border-(--BrandEmerald-Color)/40 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 shadow-lg group">
-        <div className="flex flex-col text-start gap-2">
-          <div className="flex items-end gap-2">
-            <span className="bg-(--Brand-Emerald-Dark) p-2 w-fit rounded-xl inline">
-              <Cog size={20} />
-            </span>
-            <span className="text-xs bg-(--card-surface) w-fit py-1 px-2 rounded-md inline">
-              تكييفات
-            </span>
+    <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
+      {data &&
+        data.map((item: ServiceItem) => (
+          <div
+            key={item.id}
+            className="bg-(--bg-canvas) border border-(--border-color) hover:border-(--BrandEmerald-Color)/50 rounded-2xl p-5 flex flex-col justify-between transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 group"
+          >
+            <div className="flex flex-col text-start gap-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="bg-(--Brand-Emerald-Dark)/40 text-(--BrandEmerald-Color) p-2.5 rounded-xl shrink-0 transition-transform duration-300 group-hover:scale-105">
+                    <Cog size={18} />
+                  </span>
+                  {item.category && (
+                    <span className="text-[11px] font-medium text-(--text-muted) bg-(--card-surface) border border-(--border-color)/70 px-2.5 py-1 rounded-full truncate">
+                      {item.category}
+                    </span>
+                  )}
+                </div>
+                <EditBtn itemId={item.id}/>
+              </div>
+              <div className="flex flex-col gap-1">
+                {item.title && (
+                  <h3 className="text-sm font-bold text-(--text-primary) line-clamp-1 group-hover:text-(--BrandEmerald-Color) transition-colors">
+                    {item.title}
+                  </h3>
+                )}
+                {item.short_description && (
+                  <p className="text-xs text-(--text-primary)/85 line-clamp-2 leading-relaxed">
+                    {item.short_description}
+                  </p>
+                )}
+              </div>
+              {item.about_service && (
+                <p className="bg-(--card-surface)/80 border border-(--border-color)/60 text-(--text-muted) text-xs p-2.5 rounded-xl line-clamp-2 leading-relaxed">
+                  {item.about_service}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <hr className="border-(--border-color) my-3.5" />
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs text-(--text-muted)">
+                  السعر الأساسي
+                </span>
+                <span className="text-sm font-bold text-(--BrandEmerald-Color) tabular-nums bg-(--Brand-Emerald-Dark)/40 px-2.5 py-1 rounded-lg">
+                  {FormatPrice(Number(item.price))}
+                </span>
+              </div>
+            </div>
           </div>
-          <h3 className="text-sm">صيانة وتأسيس تكييف سبليت</h3>
-        </div>
-        <hr className="text-(--border-color) my-2" />
-        <div className="flex items-center justify-between">
-          <h4 className="text-xs text-(--text-muted)">السعر الاساسى :</h4>
-          <div className="text-(--BrandEmerald-Color)">400ج.م</div>
-        </div>
-      </div>
+        ))}
     </section>
   );
 }

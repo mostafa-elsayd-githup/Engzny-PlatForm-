@@ -35,3 +35,10 @@ export const PlatformStatisticsList: PlatformStatisticsPropType[] = [
     color: "--BrandEmerald-Color",
   },
 ];
+  export const specialty = [
+    "تكييفات",
+    "كهرباء",
+    "سباكة",
+    "نجارة وألوميتال",
+    "أجهزة منزلية",
+  ];

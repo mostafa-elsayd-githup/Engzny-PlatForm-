@@ -4,10 +4,13 @@ import type { ServiceItem } from "../../../Types/admin/AddServiceFormType";
 import { FormatPrice } from "../../../utils/FormatPrice";
 import { ServiceCardSkeleton } from "../../UI/CardSkeleton";
 import EditBtn from "./addNewService/EditBtn";
+import DeleteBtn from "./addNewService/deleteBtn";
 
 function ServicesCards() {
   const { data, isLoading } = useService();
+
   if (isLoading) return <ServiceCardSkeleton count={5} />;
+
   return (
     <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
       {data &&
@@ -28,7 +31,10 @@ function ServicesCards() {
                     </span>
                   )}
                 </div>
-                <EditBtn itemId={item.id}/>
+                <span className="flex items-center gap-4">
+                  <EditBtn itemId={item.id} />
+                  <DeleteBtn itemId={item.id} />
+                </span>
               </div>
               <div className="flex flex-col gap-1">
                 {item.title && (

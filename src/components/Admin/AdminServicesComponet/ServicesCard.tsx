@@ -2,14 +2,14 @@ import { Cog } from "lucide-react";
 import { useService } from "../../../Hooks/admin/useAddService/useService";
 import type { ServiceItem } from "../../../Types/admin/AddServiceFormType";
 import { FormatPrice } from "../../../utils/FormatPrice";
-import { ServiceCardSkeleton } from "../../UI/CardSkeleton";
+import { CardSkeleton } from "../../UI/CardSkeleton";
 import EditBtn from "./addNewService/EditBtn";
-import DeleteBtn from "./addNewService/deleteBtn";
+import DeleteBtn from "./addNewService/DeleteBtn";
 
 function ServicesCards() {
   const { data, isLoading } = useService();
 
-  if (isLoading) return <ServiceCardSkeleton count={5} />;
+  if (isLoading) return <CardSkeleton count={5} />;
 
   return (
     <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">

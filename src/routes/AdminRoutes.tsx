@@ -4,6 +4,7 @@ import AdminOrdersPage from "../pages/Admin/AdminOrdersPage";
 import AdminFinancialsPage from "../pages/Admin/AdminFinancialsPage";
 import AdminServicesPage from "../pages/Admin/AdminServicesPage";
 import type { RouteTypeprops } from "../Types/router/RouteType";
+import AdminApplicants from "../pages/Admin/AdminApplicants";
 export const adminRouter: RouteTypeprops[] = [
   {
     path: "admin",
@@ -41,6 +42,15 @@ export const adminRouter: RouteTypeprops[] = [
         element: <AdminFinancialsPage />,
         handle: {
           title: "المؤشرات المالية وإجمالي الأرباح",
+          requiresAuth: true,
+          roles: ["admin"],
+        },
+      },
+      {
+        path: "applicants",
+        element: <AdminApplicants />,
+        handle: {
+          title: "طلبات التقديم",
           requiresAuth: true,
           roles: ["admin"],
         },

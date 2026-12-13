@@ -1,0 +1,10 @@
+import type { ReactNode } from "react";
+
+export interface EmptyStateProps {
+  title?: string;
+  description?: string;
+  icon?: ReactNode;
+  actionLabel?: string;
+  onAction?: () => void;
+  className?: string;
+}

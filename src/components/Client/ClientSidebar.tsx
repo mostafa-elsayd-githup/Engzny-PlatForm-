@@ -6,7 +6,6 @@ import { useLogout } from "../../Hooks/auth/useLogout";
 import { navList } from "../../utils/Arrays/client/Sidebar";
 
 function ClientSidebar() {
-
   const isOpen = useContext(SidebarContext)?.isOpen;
   const { mutate: logout, isPending } = useLogout();
   return (
@@ -56,7 +55,14 @@ function ClientSidebar() {
               className="bg-(--bg-canvas) w-full py-2 px-2 rounded-2xl text-xs  border-(--border-color) flex items-center justify-center gap-4 cursor-pointer hover:bg-[#b01c1c] duration-150 transition-all"
             >
               {isPending ? (
-                <Loader size={20} className="animate-spin" />
+                <>
+                  <span
+                    className={`font-bold ${isPending && "animate-pulse"} `}
+                  >
+                    جارى تسجيل خروج
+                  </span>
+                  <Loader size={20} className="animate-spin" />
+                </>
               ) : (
                 <>
                   <span>تسجيل خروج</span>

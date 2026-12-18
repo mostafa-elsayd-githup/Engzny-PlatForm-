@@ -1,14 +1,10 @@
 import type React from "react";
 import { toast } from "sonner";
 
-export default function successMessage(
-Message: string,
-  icon: React.ReactNode,
-) {
-  return toast.success(Message, {
+export default function successMessage(Message: string, icon: React.ReactNode) {
+  return toast.success(<h1 className="font-bold">{Message}</h1>, {
     position: "bottom-right",
-    duration: 
-    4000,
+    duration: 4000,
     icon: (
       <span
         style={{

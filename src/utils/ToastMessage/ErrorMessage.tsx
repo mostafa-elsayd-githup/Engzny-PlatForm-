@@ -1,15 +1,11 @@
-
 import type React from "react";
 import { AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 
-export default function ErrorMessage(
-  message: string,
-  icon?: React.ReactNode,
-) {
+export default function ErrorMessage(message: string, icon?: React.ReactNode) {
   const displayIcon = icon ?? <AlertCircle className="h-5 w-5" />;
 
-  return toast.error(message, {
+  return toast.error(<h1 className="font-bold">{message}</h1>, {
     position: "bottom-right",
     duration: 3500,
     icon: (

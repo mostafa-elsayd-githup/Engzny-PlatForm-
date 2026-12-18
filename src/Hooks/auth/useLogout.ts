@@ -17,14 +17,12 @@ export const useLogout = () => {
         "تم تسجيل الخروج",
         createElement(LogOut, { className: "h-5 w-5" }),
       );
+      queryClient.removeQueries({ queryKey: ["auth"] });
+      navigate("/login", { replace: true });
     },
     onError: (error) => {
       const message = getFriendlyErrorMessage(error);
       ErrorMessage(message, createElement(X, { className: "h-5 w-5" }));
-    },
-    onSettled: () => {
-      queryClient.removeQueries({ queryKey: ["auth"] });
-      navigate("/login", { replace: true });
     },
   });
 };

@@ -20,15 +20,8 @@ export const useLoginHook = () => {
 
   return useMutation({
     mutationFn: (data: LoginFormInputs) => login(data),
-    onSuccess: (result) => {
-      const profile =
-        result && Array.isArray(result.profile)
-          ? result.profile[0]
-          : result?.profile;
-      const role = profile?.role;
-      if (role) {
-        queryClient.setQueryData(["auth", "role"], { role });
-      }
+    onSuccess: (role) => {
+      queryClient.setQueryData(["auth", "role"], role);
       successMessage(
         "تم تسجيل الدخول بنجاح",
         createElement(LogIn, { className: "h-5 w-5" }),

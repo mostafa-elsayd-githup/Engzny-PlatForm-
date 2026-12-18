@@ -1,56 +1,66 @@
-import { Navigate, Outlet, useMatches } from "react-router";
-import { useQueryClient } from "@tanstack/react-query";
-import type { RouteHandle, UserRole } from "../Types/router/RouteType";
-import { useAuthRole } from "../Hooks/auth/useAuthRole";
+import { useEffect, useState } from "react";
+import { supabase } from "../supabase/supabaseClient";
+import useUserRole from "../Hooks/auth/useAuthRole";
 import AuthLoadingScreen from "../LoadingScreen";
-
-const TOKEN_KEY = "Engzny_hub_access_token";
-
+import { Navigate, Outlet, useMatches } from "react-router";
+import type { RouteHandle, UserRole } from "../Types/router/RouteType";
+const ROLE_ROUTE_MAP: Record<UserRole, string> = {
+  admin: "/admin",
+  worker: "/worker",
+  client: "/client",
+};
 export default function ProtectedRoute() {
   const matches = useMatches();
-  const queryClient = useQueryClient();
 
-  const token = localStorage.getItem(TOKEN_KEY);
-  const cachedRole = queryClient.getQueryData<{ role?: UserRole } | UserRole>([
-    "auth",
-    "role",
-  ]);
+  const [isCheckingSession, setIsCheckingSession] = useState(true);
+  const [hasSession, setHasSession] = useState(false);
+  const [userId, setUserId] = useState<string | undefined>(undefined);
 
-  const roleFromCache =
-    typeof cachedRole === "object" && cachedRole !== null
-      ? cachedRole.role
-      : cachedRole;
+  useEffect(() => {
+    let active = true;
 
-  const { data: fetchedRole, isLoading } = useAuthRole();
-  const userRole = roleFromCache ?? fetchedRole ?? undefined;
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (!active) return;
+      const session = !error ? data.session : null;
+      setHasSession(Boolean(session?.access_token));
+      setUserId(session?.user?.id);
+      setIsCheckingSession(false);
+    });
 
-  const currentMatch = [...matches]
-    .reverse()
-    .find((m) => Boolean((m.handle as RouteHandle | undefined)?.requiresAuth));
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  const handle = currentMatch?.handle as RouteHandle | undefined;
-  const requiresAuth = handle?.requiresAuth ?? false;
-
-  if (!requiresAuth) {
-    return <Outlet />;
-  }
-  if (!token) {
-    return <Navigate to="/login" replace />;
-  }
-  if (isLoading && !userRole) {
+  const {
+    data: userRole,
+    isLoading: isRoleLoading,
+    isError: isRoleError,
+  } = useUserRole(hasSession, userId);
+  if (isCheckingSession) {
     return <AuthLoadingScreen />;
   }
-  if (!userRole) return <Navigate to="/login" replace />;
-  const allowedRoles = handle?.roles ?? [];
-  if (allowedRoles.length > 0 && !allowedRoles.includes(userRole)) {
-    const fallbackRoute =
-      userRole === "admin"
-        ? "/admin"
-        : userRole === "worker"
-          ? "/worker"
-          : "/client";
 
-    return <Navigate to={fallbackRoute} replace />;
+  if (!hasSession) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (isRoleLoading) {
+    return <AuthLoadingScreen />;
+  }
+
+  if (isRoleError || !userRole) {
+    return <Navigate to="/login" replace />;
+  }
+
+  const allowedRoles =
+    [...matches]
+      .reverse()
+      .map((item) => (item.handle as RouteHandle | undefined)?.roles)
+      .find((roles) => Array.isArray(roles) && roles.length > 0) ?? [];
+
+  if (allowedRoles.length > 0 && !allowedRoles.includes(userRole)) {
+    return <Navigate to={ROLE_ROUTE_MAP[userRole]} replace />;
   }
   return <Outlet />;
 }

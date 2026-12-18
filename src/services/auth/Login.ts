@@ -1,4 +1,4 @@
-import { supabase } from "../../../supabase/supabaseClient";
+import { supabase } from "../../supabase/supabaseClient";
 import type { LoginFormInputs } from "../../Types/authFormInputs";
 
 export const login = async (loginData: LoginFormInputs) => {

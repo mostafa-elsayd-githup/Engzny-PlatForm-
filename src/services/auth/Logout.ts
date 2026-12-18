@@ -1,4 +1,4 @@
-import { supabase } from "../../../supabase/supabaseClient";
+import { supabase } from "../../supabase/supabaseClient";
 
 export const LogoutBtn = async () => {
   const { error } = await supabase.auth.signOut();

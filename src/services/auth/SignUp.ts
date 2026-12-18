@@ -1,4 +1,4 @@
-import { supabase } from "../../../supabase/supabaseClient";
+import { supabase } from "../../supabase/supabaseClient";
 import type { registerInputs } from "../../Types/authFormInputs";
 
 export const sginUp = async (data: registerInputs) => {

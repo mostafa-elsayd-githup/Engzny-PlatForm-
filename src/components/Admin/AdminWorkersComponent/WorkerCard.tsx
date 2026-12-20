@@ -1,66 +1,99 @@
 import { Star } from "lucide-react";
 import { useGetUser } from "../../../Hooks/admin/GetUsers/UseGetUser";
-import type { workerType } from "../../../Types/admin/GetWorker";
-import { CardSkeleton } from "../../UI/CardSkeleton";
-import { useEffect } from "react";
 import { statusStyles } from "../../../utils/Arrays/Worker/WorkerManage";
+import EmptyState from "../../UI/EmptyState";
+import TableSkeleton from "../../UI/TableSkeleton";
 
 function WorkerCard() {
   const { data, isLoading } = useGetUser();
-  useEffect(() => {
-    console.log(data);
-  });
-
   if (isLoading) {
-    return <CardSkeleton count={5} />;
+    return <TableSkeleton count={10} />;
   }
+  if (!data || data.length === 0)
+    return (
+      <EmptyState
+        title="لا يوجد فنيون مسجلون حالياً"
+        description="ستظهر حسابات الفنيين هنا بمجرد إضافتهم إلى النظام"
+      />
+    );
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-      {data?.map((card: workerType) => (
-        <div
-          key={card.user_id}
-          className="bg-(--card-surface) border border-(--border-color) hover:border-(--BrandEmerald-Color)/40 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 shadow-lg group"
-        >
-          <div className="flex items-start justify-between mb-6">
-            <div className="w-12 h-12 rounded-2xl bg-white/5 border border-(--border-color) flex items-center justify-center text-lg font-bold text-(--BrandEmerald-Color) group-hover:scale-105 transition-transform">
-              {card.fullName[0]}
-            </div>
-            <span
-              className={`px-3 py-1 rounded-full text-xs font-semibold border ${card.is_available ? statusStyles.true.availableColor : statusStyles.false.availableColor}`}
-            >
-              {card.is_available
-                ? statusStyles.true.availableState
-                : statusStyles.false.availableState}
-            </span>
-          </div>
-          <div className="text-right space-y-1.5 mb-6">
-            <h3 className="text-sm sm:text-lg font-bold text-(--text-primary)">
-              {card.fullName}
-            </h3>
-            <p className="text-xs sm:text-sm font-medium text-(--BrandEmerald-Color)">
-              {card.specialty}
-            </p>
-            <p className="text-xs text-(--text-muted)">تغطية: {card.city}</p>
-          </div>
-          <div className="pt-4 border-t border-(--border-color) flex items-center justify-between text-sm">
-            <span className="text-(--text-praimary) text-xs font-medium">
-              عملية مكتملة -{" "}
-              <strong className="text-(--text-muted) font-semibold">
-                ( {card.completedpProcess} ){" "}
-              </strong>
-            </span>
+    <div
+  className="bg-(--card-surface) border border-(--border-color) rounded-2xl overflow-hidden shadow-lg"
+>
+  <div className="overflow-x-auto">
+    <table className="w-full text-right border-collapse">
+      <thead>
+        <tr className="border-b border-(--border-color) bg-white/5 text-xs font-semibold text-(--text-muted)">
+          <th className="py-3.5 px-4">الفني</th>
+          <th className="py-3.5 px-4">التخصص</th>
+          <th className="py-3.5 px-4">التغطية</th>
+          <th className="py-3.5 px-4">الحالة</th>
+          <th className="py-3.5 px-4">العمليات المكتملة</th>
+          <th className="py-3.5 px-4">التقييم</th>
+        </tr>
+      </thead>
 
-            <div className="flex items-center gap-1.5 font-bold text-(--text-muted)">
-              <span>{card.rating}</span>
-              <Star
-                size={16}
-                className="fill-(--iconRate-color) text-(--iconRate-color)"
-              />
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
+      <tbody className="divide-y divide-(--border-color) text-sm">
+        {data.map((worker) => (
+          <tr
+            key={worker.user_id}
+            className="hover:bg-white/3 transition-colors"
+          >
+            <td className="py-3.5 px-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 shrink-0 rounded-xl bg-white/5 border border-(--border-color) flex items-center justify-center font-bold text-(--BrandEmerald-Color)">
+                  {worker.fullName[0]}
+                </div>
+                <span className="font-bold text-(--text-primary) whitespace-nowrap">
+                  {worker.fullName}
+                </span>
+              </div>
+            </td>
+
+            <td className="py-3.5 px-4 font-medium text-(--BrandEmerald-Color) whitespace-nowrap">
+              {worker.specialty}
+            </td>
+
+            <td className="py-3.5 px-4 text-xs text-(--text-muted) whitespace-nowrap">
+              {worker.city}
+            </td>
+
+            <td className="py-3.5 px-4 whitespace-nowrap">
+              <span
+                className={`px-3 py-1 rounded-full text-xs font-semibold border ${
+                  worker.is_available
+                    ? statusStyles.true.availableColor
+                    : statusStyles.false.availableColor
+                }`}
+              >
+                {worker.is_available
+                  ? statusStyles.true.availableState
+                  : statusStyles.false.availableState}
+              </span>
+            </td>
+
+            <td className="py-3.5 px-4 text-xs text-(--text-muted) whitespace-nowrap">
+              <strong className="text-(--text-primary) font-semibold">
+                {worker.completedpProcess}
+              </strong>{" "}
+              عملية مكتملة
+            </td>
+
+            <td className="py-3.5 px-4 whitespace-nowrap">
+              <div className="inline-flex items-center gap-1.5 font-bold text-(--text-muted)">
+                <span>{worker.rating}</span>
+                <Star
+                  size={15}
+                  className="fill-(--iconRate-color) text-(--iconRate-color)"
+                />
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
   );
 }
 

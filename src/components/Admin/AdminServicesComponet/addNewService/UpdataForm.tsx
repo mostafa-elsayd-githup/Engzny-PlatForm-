@@ -6,7 +6,7 @@ import type { AddServiceFormType } from "../../../../Types/admin/AddServiceFormT
 import { AddServiceSchema } from "../../../../Schema/admin/AddNewServiceSchema";
 import FormsContext from "../../../../context/ToggleForm";
 import { specialty } from "../../../../utils/Arrays/admin/PlateForm";
-import { useUpdate } from "../../../../Hooks/admin/useAddService/UpdateCard";
+import { useUpdate } from "../../../../Hooks/admin/useAddService/useUpdateCard";
 
 export default function EditServiceModal() {
   const forms = useContext(FormsContext);

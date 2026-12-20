@@ -5,12 +5,18 @@ import { FormatPrice } from "../../../utils/FormatPrice";
 import { CardSkeleton } from "../../UI/CardSkeleton";
 import EditBtn from "./addNewService/EditBtn";
 import DeleteBtn from "./addNewService/DeleteBtn";
+import EmptyState from "../../UI/EmptyState";
 
 function ServicesCards() {
   const { data, isLoading } = useService();
-
   if (isLoading) return <CardSkeleton count={5} />;
-
+  if (!data || data.length === 0)
+    return (
+      <EmptyState
+        title="لا يوجد خدمات مسجلون حالياً"
+        description="ستظهر الخدمات هنا بمجرد إضافتها إلى النظام"
+      />
+    );
   return (
     <section className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2">
       {data &&

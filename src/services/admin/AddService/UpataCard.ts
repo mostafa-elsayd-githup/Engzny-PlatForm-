@@ -1,4 +1,4 @@
-import { api } from "../../../api/api";
+import { supabase } from "../../../supabase/supabaseClient";
 import type { ServiceItem } from "../../../Types/admin/AddServiceFormType";
 
 export const sendUpdatedServiceToServer = async ({
@@ -8,19 +8,11 @@ export const sendUpdatedServiceToServer = async ({
   id: string | number;
   data: Partial<ServiceItem>;
 }) => {
-  const res = await api.patch(
-    `/services?id=eq.${id}`,
-    {
-      ...data,
-      rating: null,
-      reviews_count: null,
-    },
-    {
-      headers: {
-        Prefer: "return=representation",
-      },
-    },
-  );
-  console.log(res);
+  const res = await supabase
+    .from("services")
+    .update(data)
+    .eq("id", id)
+    .select("*")
+    .single();
   return res.data;
 };

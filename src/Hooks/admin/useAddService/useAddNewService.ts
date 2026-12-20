@@ -13,8 +13,7 @@ export const useOnSubmitService = () => {
     mutationFn: (serviceData: AddServiceFormType) =>
       onSubmitService(serviceData),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["service"] });
-
+      queryClient.invalidateQueries({ queryKey: ["services"] });
       successMessage(
         "تم اضافه المهمه",
         createElement(CircleCheckBig, { className: "w-4 h-4" }),

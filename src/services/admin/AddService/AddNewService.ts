@@ -1,22 +1,17 @@
-import { api } from "../../../api/api";
+import { supabase } from "../../../supabase/supabaseClient";
 import type { AddServiceFormType } from "../../../Types/admin/AddServiceFormType";
-const TOKEN_KEY = "Engzny_hub_access_token";
 const TABLE = "/services";
+const TABLE_FIELDS = { rating: null, reviews_count: null, worker_id: null };
 export const onSubmitService = async (serviceData: AddServiceFormType) => {
-  const token = localStorage.getItem(TOKEN_KEY);
-  await api.post(
-    TABLE,
-    { ...serviceData, worker_id: null },
-    {
-      headers: { Authorization: `Bearer ${token}` },
-    },
-  );
+  const { data } = await supabase
+    .from(TABLE)
+    .insert({ ...serviceData, ...TABLE_FIELDS })
+    .select("*")
+    .single();
+  return data;
 };
 
 export const getService = async () => {
-  const token = localStorage.getItem(TOKEN_KEY);
-  const { data } = await api.get(TABLE, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const { data } = await supabase.from(TABLE).select("*");
   return data;
 };

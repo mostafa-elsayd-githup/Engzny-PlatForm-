@@ -6,7 +6,8 @@ export const useGetUser = () => {
     queryKey: ["workersProfile"],
     queryFn: users,
     staleTime: 1000 * 60 * 2,
+    gcTime: 1000 * 60 * 5,
     refetchOnWindowFocus: false,
-    gcTime:0,
+    retry: 2,
   });
 };

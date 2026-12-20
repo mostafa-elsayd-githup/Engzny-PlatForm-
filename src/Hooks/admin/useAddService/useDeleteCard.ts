@@ -9,11 +9,11 @@ import { getFriendlyErrorMessage } from "../../../utils/apiErrorHandler";
 export const useDeleteCard = () => {
   const QueryClient = useQueryClient();
   return useMutation({
-    mutationFn: (item: string) => deleted(item),
+    mutationFn: (itemId: string) => deleted(itemId),
     onSuccess: () => {
-      QueryClient.invalidateQueries({ queryKey: ["service"] });
+      QueryClient.invalidateQueries({ queryKey: ["services"] });
       successMessage(
-        "تم الحذف المهمه",
+        "تم الحذف الخدمه",
         createElement(CircleCheck, { className: "w-4 h-4" }),
       );
     },

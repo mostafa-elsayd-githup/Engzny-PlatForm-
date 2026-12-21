@@ -14,10 +14,12 @@ export const ERROR_MESSAGES_MAP: Record<number, string> = {
 };
 
 export const getFriendlyErrorMessage = (error: ApiError): string => {
-  if (!error?.status && error?.message) {
+  const statusCode = Number(error?.response?.status ?? error?.status ?? 0);
+
+  if (!statusCode && error?.message) {
     return error.message;
   }
-  const statusCode = Number(error?.status || 400);
+
   return (
     ERROR_MESSAGES_MAP[statusCode] ||
     error?.message ||

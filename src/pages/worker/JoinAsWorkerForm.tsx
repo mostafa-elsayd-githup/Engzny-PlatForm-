@@ -1,11 +1,14 @@
-import { useSearchParams, Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { ArrowLeft, CircleExclamationPoint } from "lucide-react";
 import WorkerForm from "../../components/Forms/Worker/WorkerForm";
 import WorkerInviteSidebar from "../../components/Worker/WorkerInviteSidebar";
+import { useCheckToken } from "../../Hooks/useCheckingToken/useCheckingToken";
 
 function JoinAsWorkerForm() {
   const [searchParams] = useSearchParams();
   const inviteToken = searchParams.get("token")?.trim() ?? "";
+  const { data } = useCheckToken(inviteToken);
+  console.log(data);
 
   return (
     <div className="min-h-screen bg-(--bg-canvas) px-4 py-10 text-(--text-primary) sm:px-6 lg:px-8">
@@ -28,16 +31,14 @@ function JoinAsWorkerForm() {
             <WorkerInviteSidebar />
           </div>
           <div className="rounded-2xl bg-(--bg-surface,var(--bg-canvas)) p-4 sm:p-6 lg:col-span-6">
-            {inviteToken ? (
+            {data ? (
               <div className="flex items-center gap-2 rounded-xl border border-(--error-color)/30 bg-(--error-color)/10 p-3 text-sm leading-7 text-(--error-color)/90">
-                <CircleExclamationPoint  size={25}/>
+                <CircleExclamationPoint size={25} />
                 رابط الدعوة غير مكتمل أو مفقود . يرجى فتح الرابط المُرسل إليك
                 بالكامل بعد اعتماد طلبك.
               </div>
             ) : (
-              <>
-                <WorkerForm />
-              </>
+              <WorkerForm />
             )}
           </div>
         </div>

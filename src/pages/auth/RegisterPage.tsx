@@ -32,9 +32,9 @@ function RegisterPage() {
     password: errors.password?.message,
     address: errors.address?.message,
   };
-  const { mutate, isPending } = useRegisterHook();
+  const { mutate: registerUser, isPending } = useRegisterHook();
   const onSubmit: SubmitHandler<registerInputs> = (data) => {
-    mutate(data, {
+    registerUser(data, {
       onSuccess: () => reset(),
     });
   };

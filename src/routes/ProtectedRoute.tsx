@@ -58,9 +58,10 @@ export default function ProtectedRoute() {
       .reverse()
       .map((item) => (item.handle as RouteHandle | undefined)?.roles)
       .find((roles) => Array.isArray(roles) && roles.length > 0) ?? [];
-
-  if (allowedRoles.length > 0 && !allowedRoles.includes(userRole)) {
-    return <Navigate to={ROLE_ROUTE_MAP[userRole]} replace />;
+  if (userRole !== undefined) {
+    if (allowedRoles.length > 0 && !allowedRoles.includes(userRole)) {
+      return <Navigate to={ROLE_ROUTE_MAP[userRole]} replace />;
+    }
   }
   return <Outlet />;
 }

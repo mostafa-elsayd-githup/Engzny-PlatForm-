@@ -1,5 +1,5 @@
 import WorkersHeader from "../../components/Admin/AdminWorkersComponent/WorkersHeader";
-import WorkerCard from "../../components/Admin/AdminWorkersComponent/WorkerCard";
+import WorkerCard from "../../components/Admin/AdminWorkersComponent/WorkerTable";
 
 function AdminWorkersPage() {
   return (

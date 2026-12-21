@@ -1,36 +1,23 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
-import {
-  SginupWorkerForm,
-} from "../../services/auth/SginupWorkerForm";
 import { getFriendlyErrorMessage } from "../../utils/apiErrorHandler";
 import ErrorMessage from "../../utils/ToastMessage/ErrorMessage";
 import { createElement } from "react";
 import { Hand, X } from "lucide-react";
 import successMessage from "../../utils/ToastMessage/SuccessMessage";
-import type { WorkerSignupWithTokenPayload } from "../../Types/Worker";
-
-export const WORKER_AUTH_QUERY_KEY = ["auth", "current-user"] as const;
+import type { WorkerRegisterPayload } from "../../Types/Worker";
+import { workerSginUp } from "../../services/auth/SginupWorkerForm";
 
 export const useSginupWorker = () => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (data: WorkerSignupWithTokenPayload) => SginupWorkerForm(data),
+    mutationFn: (data: WorkerRegisterPayload) => workerSginUp(data),
     onSuccess: (res) => {
-      const createdProfile = Array.isArray(res?.profile)
-        ? res.profile[0]
-        : res?.profile;
-      const role = createdProfile?.role ?? "worker";
-      const token = res?.token;
-      if (token) localStorage.setItem("Engzny_hub_access_token", token);
-      queryClient.setQueryData(WORKER_AUTH_QUERY_KEY, {
-        role,
-        profile: createdProfile,
-        accessToken: res?.token,
-      });
+      queryClient.invalidateQueries({ queryKey: ["auth", "role"] });
       successMessage(
-        `مرحبا بك ${createdProfile.fullName}`,
+        `مرحبا بك ${res?.fullName ?? ""} 
+       تم تفعيل الحساب يمكنك تسجيل دخول للمنصه`,
         createElement(Hand, { className: "h-5 w-5" }),
       );
       navigate("/worker", { replace: true });

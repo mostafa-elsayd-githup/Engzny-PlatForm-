@@ -10,7 +10,7 @@ import type {
   WorkerFormType,
   WorkerRegisterPayload,
 } from "../../../Types/Worker";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { WorkerSchema } from "../../../Schema/authSchema/WorkerForm";
@@ -21,18 +21,21 @@ function WorkerForm() {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<WorkerFormType>({ resolver: zodResolver(WorkerSchema) });
+  } = useForm({ resolver: zodResolver(WorkerSchema) });
 
   const { mutate: sginup, isPending } = useSginupWorker();
+  const [searchParams] = useSearchParams();
+  const token = searchParams.get("token")?.trim() ?? "";
 
   const onSubmit: SubmitHandler<WorkerFormType> = (data) => {
     const payload: WorkerRegisterPayload = {
       ...data,
+      status: "approved",
       role: "worker",
-      is_verified: true,
+      is_available: true,
       bio: "",
       active: false,
-      inviteToken: "7718b2ae-ecfc-44d1-9258-14bc26749ff1",
+      token,
     };
     sginup(payload);
   };
@@ -97,13 +100,15 @@ function WorkerForm() {
                 <option value="" disabled>
                   اختر تخصصك
                 </option>
-                <option value="maintenance">صيانة الأجهزة المنزلية</option>
-                <option value="plumbing">السباكة</option>
-                <option value="electricity">الكهرباء</option>
-                <option value="carpentry">النجارة</option>
-                <option value="painting">الدهانات</option>
-                <option value="cleaning">النظافة</option>
-                <option value="other">تخصص آخر</option>
+                <option value="صيانة الأجهزة المنزلية">
+                  صيانة الأجهزة المنزلية
+                </option>
+                <option value="السباكة">السباكة</option>
+                <option value="الكهرباء">الكهرباء</option>
+                <option value="النجارة">النجارة</option>
+                <option value="الدهانات">الدهانات</option>
+                <option value="النظافة">النظافة</option>
+                <option value="تخصص آخر">تخصص آخر</option>
               </select>
 
               <ArrowLeft

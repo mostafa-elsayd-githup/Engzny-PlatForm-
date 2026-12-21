@@ -16,6 +16,7 @@ export const useWhatsAppForm = () => {
         `• الاسم: ${formData.fullName.trim() || "غير محدد"}`,
         `• السن: ${formData.age.trim() || "غير محددة"}`,
         `• الرقم : ${formData.phone.trim() || "غير محددة"}`,
+        `• البريد الالكترونى : ${formData.email.trim() || "غير محددة"}`,
         `• التخصص: ${formData.specialty.trim() || "غير محدد"}`,
         `• المدينة: ${formData.city.trim() || "غير محددة"}`,
       ].join("\n");

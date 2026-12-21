@@ -5,6 +5,8 @@ import {
   KeyRound,
   ShieldCheck,
   UserCheck,
+  CalendarDays,
+  PhoneCallIcon,
 } from "lucide-react";
 import type { WorkerFormInputType } from "../../../Types/Worker";
 
@@ -12,10 +14,26 @@ export const FormInput: WorkerFormInputType[] = [
   {
     lable: "الاسم كامل",
     icon: UserRound,
-    placeholder: "أدخل اسمك بالكامل",
+    placeholder: "مصطفى السيد مصطفى",
     inputNmae: "fullName",
     inputType: "text",
     htmlFor: "provider-name",
+  },
+  {
+    lable: "السن",
+    icon: CalendarDays,
+    placeholder: "20",
+    inputNmae: "age",
+    inputType: "text",
+    htmlFor: "provider-age",
+  },
+  {
+    lable: "التلفون المحول",
+    icon: PhoneCallIcon,
+    placeholder: "*********01",
+    inputNmae: "phone",
+    inputType: "text",
+    htmlFor: "provider-phone",
   },
   {
     lable: " البريد الإلكتروني",
@@ -28,7 +46,7 @@ export const FormInput: WorkerFormInputType[] = [
   {
     lable: "كلمة المرور",
     icon: LockKeyhole,
-    placeholder: "أدخل كلمة المرور",
+    placeholder: "**************",
     inputNmae: "password",
     inputType: "password",
     htmlFor: "provider-password",

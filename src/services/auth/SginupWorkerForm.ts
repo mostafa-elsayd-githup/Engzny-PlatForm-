@@ -1,117 +1,96 @@
-import { api } from "../../api/api";
-import { authApi } from "../../api/authApi";
-import type { WorkerSignupWithTokenPayload } from "../../Types/Worker";
+import { supabase } from "../../supabase/supabaseClient";
+import type { WorkerRegisterPayload } from "../../Types/Worker";
 
-
-const getApprovedApplication = async (inviteToken: string) => {
-  const { data: applicants } = await api.get("/workerApplicants", {
-    params: {
-      token: `eq.${inviteToken.trim()}`,
-      status: "eq.pending",
-      is_used: "eq.false",
-      select: "*",
-    },
+export const signUpWorkerAuth = async (email: string, password: string) => {
+  const { data: workerAuth, error: authError } = await supabase.auth.signUp({
+    email: email.trim(),
+    password,
   });
 
-  const applicant = Array.isArray(applicants) ? applicants[0] : null;
-  if (!applicant) {
-    throw new Error("رمز الدعوة غير صالح أو تم استخدامه مسبقاً");
+  if (authError) {
+    throw new Error(authError.message);
   }
 
-  return applicant;
-};
+  const userId = workerAuth.user?.id;
+  if (!userId) {
+    throw new Error("لم يتم إنشاء حساب المصادقة بشكل صحيح");
+  }
 
-const createAuthAndProfile = async (
-  payload: Omit<WorkerSignupWithTokenPayload, "inviteToken">,
+  return userId;
+};
+export const upsertWorkerProfile = async (
+  userId: string,
+  payload: Pick<WorkerRegisterPayload, "fullName" | "role" | "city">,
 ) => {
-  const {
-    email,
-    password,
-    active,
-    city,
-    fullName,
-    is_verified,
-    role,
-    specialty,
-    bio,
-  } = payload;
-
-  const { data: authData } = await authApi.post("/signup", {
-    email,
-    password,
-  });
-
-  const accessToken: string | undefined = authData?.access_token;
-  const userId: string | undefined = authData?.user?.id;
-  
-  console.log(userId);
-  const authHeaders = {
-    Prefer: "return=representation",
-    ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
-  };
-
-  const { data: profile } = await api.post(
-    "/profiles",
+  const { error: profileError } = await supabase.from("profiles").upsert(
     {
-      ...(userId ? { id: userId } : {}),
-      fullName,
-      address:city,
-      role,
+      id: userId,
+      fullName: payload.fullName,
+      role: payload.role,
+      address: payload.city,
     },
-    { headers: authHeaders },
+    { onConflict: "id" },
   );
 
-  const { data: workerProfile } = await api.post(
-    "/workerProfiles",
-    {
-      ...(userId ? { user_id: userId } : {}),
-      fullName,
-      city,
-      specialty,
-      bio,
-      active,
-      is_verified,
-    },
-    { headers: authHeaders },
-  );
-
-  return { accessToken, profile, workerProfile };
+  if (profileError) {
+    throw new Error(profileError.message);
+  }
 };
-
-const markInviteTokenAsUsed = async (
-  inviteToken: string,
-  accessToken?: string,
+export const insertWorkerProfile = async (
+  userId: string,
+  payload: Omit<WorkerRegisterPayload, "password" | "token" | "role">,
 ) => {
-  await api.patch(
-    "/workerApplicants",
-    { is_used: true },
-    {
-      params: {
-        token: `eq.${inviteToken.trim()}`,
-      },
-      headers: {
-        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
-      },
-    },
-  );
+  const { data: workerProfile, error: worekrError } = await supabase
+    .from("workerProfiles")
+    .insert({
+      user_id: userId,
+      fullName: payload.fullName,
+      age: payload.age,
+      phone: payload.phone,
+      status: payload.status,
+      active: true,
+      city: payload.city,
+      email: payload.email,
+      is_available: payload.is_available,
+      specialty: payload.specialty,
+      bio: payload.bio,
+    })
+    .select("*")
+    .single();
+
+  if (worekrError) {
+    throw new Error(worekrError.message);
+  }
+
+  return workerProfile;
 };
-
-export const SginupWorkerForm = async (data: WorkerSignupWithTokenPayload) => {
-  const { inviteToken, ...registerData } = data;
-
-  if (!inviteToken?.trim()) {
+export const markInviteTokenUsed = async (userToken: string) => {
+  const token = userToken.trim();
+  if (!token) {
     throw new Error("رمز الدعوة غير موجود");
   }
 
-  const applicant = await getApprovedApplication(inviteToken);
+  const { error } = await supabase
+    .from("workerApplicants")
+    .update({ is_token_use: true })
+    .select("is_token_use")
+    .eq("token", token)
+    .maybeSingle();
 
-  const { accessToken, profile } = await createAuthAndProfile(registerData);
+  if (error) {
+    throw new Error(error.message);
+  }
+};
 
-  await markInviteTokenAsUsed(inviteToken, accessToken);
+export const workerSginUp = async (data: WorkerRegisterPayload) => {
+  const userId = await signUpWorkerAuth(data.email, data.password);
 
-  return {
-    token: accessToken,
-    profile,
-    applicant,
-  };
+  await upsertWorkerProfile(userId, {
+    fullName: data.fullName,
+    role: data.role,
+    city: data.city,
+  });
+  const workerProfile = await insertWorkerProfile(userId, data);
+  await markInviteTokenUsed(data.token);
+  return workerProfile;
 };

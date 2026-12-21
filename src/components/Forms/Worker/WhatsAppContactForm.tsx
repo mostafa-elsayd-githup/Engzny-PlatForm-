@@ -13,7 +13,6 @@ function WhatsAppContactForm() {
     formState: { errors },
   } = useForm<wahtappForm>({ resolver: zodResolver(ApplicationForm) });
 
-  
   const { mutate: sendApplication, isPending } = useWhatsAppForm();
   const onSubmit = (formData: wahtappForm) => {
     sendApplication(formData);
@@ -82,6 +81,27 @@ function WhatsAppContactForm() {
         {errors.phone?.message && (
           <p className="text-xs text-(--error-color)">
             {errors.phone?.message}
+          </p>
+        )}
+      </div>
+      <div className="flex flex-col gap-2">
+        <label
+          htmlFor="wa-email"
+          className="text-sm font-bold text-(--text-primary)"
+        >
+          بريد إلكتروني{" "}
+        </label>
+        <input
+          id="wa-email"
+          type="text"
+          required
+          {...register("email")}
+          placeholder="Mostate@gmailcom"
+          className="w-full rounded-xl border border-(--border-color) bg-(--bg-canvas) px-4 py-3.5 text-sm text-(--text-primary) outline-none transition placeholder:text-(--text-muted)/70 focus:border-(--BrandEmerald-Color) focus:ring-2 focus:ring-(--BrandEmerald-Color)/15"
+        />
+        {errors.phone?.message && (
+          <p className="text-xs text-(--error-color)">
+            {errors.email?.message}
           </p>
         )}
       </div>

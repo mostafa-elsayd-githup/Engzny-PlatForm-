@@ -31,6 +31,10 @@ export const ApplicationForm = z.object({
     .refine((val) => Number(val.length) <= 11, {
       message: "الرقم يجب ألا يزيد عن 11 رقم",
     }),
+  email: z
+    .string()
+    .min(1, "البريد الإلكتروني مطلوب")
+    .email("صيغة البريد الإلكتروني غير صحيحة"),
   specialty: z
     .string()
     .trim()

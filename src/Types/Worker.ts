@@ -1,8 +1,5 @@
 import type { LucideIcon } from "lucide-react";
 
-export interface WorkerSignupWithTokenPayload extends WorkerRegisterPayload {
-  inviteToken: string;
-}
 export interface WorkerCardProps {
   name?: string;
   specialty?: string;
@@ -14,6 +11,8 @@ export interface WorkerCardProps {
 }
 export interface WorkerFormType {
   fullName: string;
+  age: number;
+  phone: string;
   email: string;
   password: string;
   specialty: string;
@@ -23,15 +22,17 @@ export interface wahtappForm {
   fullName: string;
   age: string;
   phone: string;
+  email: string;
   specialty: string;
   city: string;
 }
 export interface WorkerRegisterPayload extends WorkerFormType {
   role: "worker";
-  is_verified: boolean;
+  status: "pending" | "approved";
+  is_available: boolean;
   bio?: string;
   active: boolean;
-  inviteToken:string
+  token: string;
 }
 export interface WorkerFormInputType {
   lable: string;
@@ -39,5 +40,10 @@ export interface WorkerFormInputType {
   placeholder: string;
   inputNmae: keyof WorkerFormType;
   inputType: "text" | "email" | "password";
-  htmlFor: "provider-name" | "provider-email" | "provider-password";
+  htmlFor:
+    | "provider-name"
+    | "provider-email"
+    | "provider-password"
+    | "provider-age"
+    | "provider-phone";
 }

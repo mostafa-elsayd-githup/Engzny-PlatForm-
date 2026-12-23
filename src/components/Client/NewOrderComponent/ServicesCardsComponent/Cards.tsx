@@ -1,11 +1,12 @@
 import { Clock, PlusCircle, Wrench } from "lucide-react";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useGetService } from "../../../../Hooks/client/useServiceCards/useGetService";
 import { FormatPrice } from "../../../../utils/FormatPrice";
 import { CardSkeleton } from "../../../UI/CardSkeleton";
 import useFilterSTBtn from "../../../../store/FilterSTBtn";
 import EmptyState from "../../../UI/EmptyState";
 import { useFilteringService } from "../../../../Hooks/admin/useFiltering/filtringServicesCards";
+import FormsContext from "../../../../context/ToggleForm";
 
 function Cards() {
   const [activeBtn, setActiveBtn] = useState<string>();
@@ -21,6 +22,7 @@ function Cards() {
   };
 
   const { filtringData } = useFilteringService(data ?? []);
+  const openForm = useContext(FormsContext)?.openForm;
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col items-start gap-4 md:flex-row">
@@ -88,7 +90,10 @@ function Cards() {
                   {FormatPrice(Number(card?.price))}
                 </p>
               </div>
-              <button className="flex items-center justify-center gap-2 bg-(--BrandEmerald-Color) text-sm md:text-lg w-full py-1.5 rounded-2xl hover:bg-(--Brand-Emerald-Dark) cursor-pointer transition-colors mt-5">
+              <button
+                onClick={() => openForm?.("Order-Confirm", card.id)}
+                className="flex items-center justify-center gap-2 bg-(--BrandEmerald-Color) text-sm md:text-lg w-full py-1.5 rounded-2xl hover:bg-(--Brand-Emerald-Dark) cursor-pointer transition-colors mt-5"
+              >
                 <PlusCircle size={17} className="md:hidden" />{" "}
                 <PlusCircle size={20} className="hidden md:block" /> احجز الخدمه
                 الان

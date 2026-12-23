@@ -4,13 +4,12 @@ import PlatformStatistics from "../components/Admin/PlatformStatistics/PlatformS
 import AdminHeader from "../components/Admin/AdminHeader/AdminHeader";
 import { SidebarProvider } from "../context/contextStore";
 
-
 export default function AdminLayout() {
   return (
     <SidebarProvider>
-      <div className="flex">
+      <div className="min-h-screen bg-(--bg-canvas) text-(--text-primary) md:flex">
         <AdminSidebar />
-        <main className="flex-1 px-4 overflow-hidden">
+        <main className="min-w-0 flex-1 px-4 pb-24 md:pb-6">
           <AdminHeader />
           <PlatformStatistics />
           <Outlet />

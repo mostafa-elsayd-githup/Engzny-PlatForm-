@@ -7,9 +7,9 @@ import WorkerPlatformStatistics from "../components/Worker/WorkerPlatformStatist
 export default function WorkerLayout() {
   return (
     <SidebarProvider>
-      <div className="flex">
+      <div className="min-h-screen bg-(--bg-canvas) text-(--text-primary) md:flex">
         <WorkerSidebar />
-        <main className="flex-1 px-4 overflow-hidden">
+        <main className="min-w-0 flex-1 px-4 pb-24 md:pb-6">
           <WorkerHeader />
           <WorkerPlatformStatistics />
           <Outlet />

@@ -1,4 +1,3 @@
-import { PlusCircle } from "lucide-react";
 import { useState } from "react";
 import { buttonsList } from "../../../utils/Arrays/client/FilterBtn";
 
@@ -20,9 +19,6 @@ function FilterButtons() {
           </button>
         ))}
       </div>
-      <button className="flex items-center gap-1 bg-(--BrandEmerald-Color) hover:bg-(--Brand-Emerald-Dark) transition-all py-1.5 px-2 rounded-2xl cursor-pointer">
-        <PlusCircle size={20} /> طلب صيانه جديده
-      </button>
     </div>
   );
 }

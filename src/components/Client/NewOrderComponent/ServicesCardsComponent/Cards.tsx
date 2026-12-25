@@ -2,7 +2,7 @@ import { Clock, PlusCircle, Wrench } from "lucide-react";
 import { useContext, useState } from "react";
 import { useGetService } from "../../../../Hooks/client/useServiceCards/useGetService";
 import { FormatPrice } from "../../../../utils/FormatPrice";
-import { CardSkeleton } from "../../../UI/CardSkeleton";
+import { CardSkeleton } from "../../../UI/SkeletonComponent/CardSkeleton";
 import useFilterSTBtn from "../../../../store/FilterSTBtn";
 import EmptyState from "../../../UI/EmptyState";
 import { useFilteringService } from "../../../../Hooks/admin/useFiltering/filtringServicesCards";

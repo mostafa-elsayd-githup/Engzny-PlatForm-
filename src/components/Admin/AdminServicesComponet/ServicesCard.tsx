@@ -2,7 +2,7 @@ import { Cog } from "lucide-react";
 import { useService } from "../../../Hooks/admin/useAddService/useService";
 import type { ServiceItem } from "../../../Types/admin/AddServiceFormType";
 import { FormatPrice } from "../../../utils/FormatPrice";
-import { CardSkeleton } from "../../UI/CardSkeleton";
+import { CardSkeleton } from "../../UI/SkeletonComponent/CardSkeleton";
 import EditBtn from "./addNewService/EditBtn";
 import DeleteBtn from "./addNewService/DeleteBtn";
 import EmptyState from "../../UI/EmptyState";

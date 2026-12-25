@@ -1,7 +1,7 @@
 import { useGetApplication } from "../../../Hooks/admin/useApplicants/useGetApplication";
 import { date } from "../../../utils/format";
 import { Mail, MapPin, Wrench } from "lucide-react";
-import { CardSkeleton } from "../../UI/CardSkeleton";
+import { CardSkeleton } from "../../UI/SkeletonComponent/CardSkeleton";
 import EmptyState from "../../UI/EmptyState";
 import { useFiltering } from "../../../Hooks/admin/useFiltering/filterApplications";
 import ActiveBtn from "./ActiveBtn";

@@ -2,7 +2,7 @@ import { NavLink } from "react-router";
 import { LoaderCircle, LogOut } from "lucide-react";
 import { useLogout } from "../../Hooks/auth/useLogout";
 import { navList } from "../../utils/Arrays/client/Sidebar";
-import DesktopSidebar from "../UI/DesktopSidbare";
+import DesktopSidebar from "../UI/SkeletonComponent/DesktopSidbare";
 
 function ClientSidebar() {
   const { mutate: logout, isPending } = useLogout();

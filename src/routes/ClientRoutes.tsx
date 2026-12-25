@@ -2,6 +2,7 @@ import ClientLayout from "../layouts/ClientLayout";
 import MyAddress from "../pages/Client/MyAddress";
 import MyOrdersPage from "../pages/Client/MyOrdersPage";
 import NewOrderPage from "../pages/Client/NewOrderPage";
+import ProfileEdit from "../pages/Client/ProfileEdit";
 import type { RouteTypeprops } from "../Types/router/RouteType";
 
 export const clientRoutes: RouteTypeprops[] = [
@@ -32,6 +33,15 @@ export const clientRoutes: RouteTypeprops[] = [
         element: <MyAddress />,
         handle: {
           title: "بيانات العميل والعناوين المحفوظة",
+          requiresAuth: true,
+          roles: ["client"],
+        },
+      },
+      {
+        path: "ProfileEdit",
+        element: <ProfileEdit />,
+        handle: {
+          title: "تعديل بيانات العميل",
           requiresAuth: true,
           roles: ["client"],
         },

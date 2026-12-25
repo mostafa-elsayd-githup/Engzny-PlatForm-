@@ -1,9 +1,12 @@
-import UserForm from "../../components/Client/UserProfilecomponent/UserForm";
+import UserProfile from "../../components/Client/userProfile/UserProfile";
+import { useProfileUser } from "../../Hooks/client/useProfileForm/useGetProfileUser";
 
 function MyAddress() {
+  const { data, isPending } = useProfileUser();
+
   return (
     <section>
-      <UserForm />
+      <UserProfile user={data!} isPending={isPending} />
     </section>
   );
 }

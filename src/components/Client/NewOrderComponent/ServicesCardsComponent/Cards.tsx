@@ -4,7 +4,7 @@ import { useGetService } from "../../../../Hooks/client/useServiceCards/useGetSe
 import { FormatPrice } from "../../../../utils/FormatPrice";
 import { CardSkeleton } from "../../../UI/SkeletonComponent/CardSkeleton";
 import useFilterSTBtn from "../../../../store/FilterSTBtn";
-import EmptyState from "../../../UI/EmptyState";
+import EmptyState from "../../../UI/SkeletonComponent/EmptyState";
 import { useFilteringService } from "../../../../Hooks/admin/useFiltering/filtringServicesCards";
 import FormsContext from "../../../../context/ToggleForm";
 

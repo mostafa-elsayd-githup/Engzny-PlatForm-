@@ -5,7 +5,7 @@ import { FormatPrice } from "../../../utils/FormatPrice";
 import { CardSkeleton } from "../../UI/SkeletonComponent/CardSkeleton";
 import EditBtn from "./addNewService/EditBtn";
 import DeleteBtn from "./addNewService/DeleteBtn";
-import EmptyState from "../../UI/EmptyState";
+import EmptyState from "../../UI/SkeletonComponent/EmptyState";
 
 function ServicesCards() {
   const { data, isLoading } = useService();

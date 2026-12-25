@@ -1,29 +1,17 @@
-import type { ElementType } from "react";
-import { NavLink } from "react-router";
-import { LoaderCircle, LogOut } from "lucide-react";
-
-type NavItem = {
-  id: string | number;
-  path: string;
-  namePage: string;
-  icon: ElementType;
-};
-
-type DesktopSidebarProps = {
-  items: NavItem[];
-  rootPath: string;
-  roleLabel: string;
-  onLogout: () => void;
-  isPending: boolean;
-};
+import { Link, NavLink } from "react-router";
+import { LoaderCircle, LogOut, Settings2 } from "lucide-react";
+import { useProfileUser } from "../../../Hooks/client/useProfileForm/useGetProfileUser";
+import type { DesktopSidebarProps } from "../../../Types/SidBar";
+import { ProfileSideBarSkeleton } from "./ProfileSkeletton";
 
 function DesktopSidebar({
   items,
   rootPath,
   roleLabel,
   onLogout,
-  isPending,
 }: DesktopSidebarProps) {
+  const { data, isPending } = useProfileUser();
+  const initial = data?.fullName?.trim().charAt(0) || "؟";
   return (
     <aside className="hidden border-e border-(--border-color) bg-(--card-surface) md:sticky md:top-0 md:flex md:h-screen md:w-64 md:shrink-0 md:flex-col">
       <div className="relative flex flex-col items-center gap-2 overflow-hidden border-b border-(--border-color) px-4 pt-6 pb-4">
@@ -81,19 +69,32 @@ function DesktopSidebar({
         </ul>
       </nav>
       <div className="p-3">
-        <div className="rounded-2xl border border-(--border-color) bg-(--bg-canvas) p-3">
-          <div className="flex items-center gap-3">
-            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-(--BrandEmerald-Color)/15 font-bold text-(--BrandEmerald-Color)">
-              م
-              <span className="absolute inset-e-0 bottom-0 h-2.5 w-2.5 rounded-full border-2 border-(--bg-canvas) bg-(--BrandEmerald-Color)" />
-            </span>
-            <div className="min-w-0 flex flex-col items-center gap-2">
-              <h2 className="truncate text-sm font-semibold text-(--text-primary)">
-                مصطفى السيد
-              </h2>
-              <p className="text-[11px] text-(--text-muted) bg-(--card-surface) px-3 rounded-2xl">{roleLabel}</p>
+        <div className="relative rounded-2xl border border-(--border-color) bg-(--bg-canvas) p-3">
+          {isPending ? (
+            <ProfileSideBarSkeleton />
+          ) : (
+            <div className="flex items-center gap-3">
+              <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-(--BrandEmerald-Color)/15 font-bold text-(--BrandEmerald-Color)">
+                {initial}
+                <span className="absolute inset-e-0 bottom-0 h-2.5 w-2.5 rounded-full border-2 border-(--bg-canvas) bg-(--BrandEmerald-Color)" />
+              </span>
+              <div className="min-w-0 flex-1 flex flex-col items-start gap-2">
+                <h2 className="w-full truncate text-sm font-semibold text-(--text-primary)">
+                  {data?.fullName || "المستخدم غير محدد"}
+                </h2>
+                <p className="rounded-2xl bg-(--card-surface) px-3 text-[11px] text-(--text-muted)">
+                  {roleLabel}
+                </p>
+              </div>
+              <Link
+                to="/client/ProfileEdit"
+                aria-label="تعديل الملف الشخصي"
+                className="shrink-0 -mt-5 text-(--text-muted) hover:text-(--text-primary)"
+              >
+                <Settings2 size={17} className="cursor-pointer" />
+              </Link>
             </div>
-          </div>
+          )}
 
           <button
             type="button"

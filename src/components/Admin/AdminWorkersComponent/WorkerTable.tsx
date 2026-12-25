@@ -1,7 +1,7 @@
 import { Star } from "lucide-react";
 import { useGetUser } from "../../../Hooks/admin/GetUsers/UseGetUser";
 import { statusStyles } from "../../../utils/Arrays/Worker/WorkerManage";
-import EmptyState from "../../UI/EmptyState";
+import EmptyState from "../../UI/SkeletonComponent/EmptyState";
 import TableSkeleton from "../../UI/SkeletonComponent/TableSkeleton";
 
 function WorkerTable() {

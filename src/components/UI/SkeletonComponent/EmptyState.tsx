@@ -1,5 +1,5 @@
 import { SearchX } from "lucide-react";
-import type { EmptyStateProps } from "../../Types/EmptyStateType";
+import type { EmptyStateProps } from "../../../Types/EmptyStateType";
 
 function EmptyState({
   title = "لا توجد نتائج مطابقة",

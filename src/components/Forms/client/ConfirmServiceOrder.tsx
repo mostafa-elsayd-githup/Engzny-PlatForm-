@@ -1,13 +1,13 @@
-import { useForm, useWatch } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { LoaderCircle, X } from "lucide-react";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import FormsContext from "../../../context/ToggleForm";
 import { FormatPrice } from "../../../utils/FormatPrice";
-import type { OrderFormValues } from "../../../Types/cliient/orderFormInterFace";
+import type { CreateOrderInput } from "../../../Types/cliient/orderFormInterFace";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createOrderSchema } from "../../../Schema/client/OrderForm";
-import { getLiveOrderHints } from "../../../utils/client/orderValidation";
 import { useSubmitOrder } from "../../../Hooks/client/useSubmitOrder/useSubmitOrder";
+import { OrderFieldFeedback } from "../../../utils/client/OrderFormMeaage/submitFprm";
 
 function ConfirmServiceOrderModal() {
   const closeForm = useContext(FormsContext)?.closeForm;
@@ -18,20 +18,16 @@ function ConfirmServiceOrderModal() {
     handleSubmit,
     control,
     formState: { errors },
-  } = useForm<OrderFormValues>({ resolver: zodResolver(createOrderSchema) });
-  const watchedValues = useWatch({ control });
-  const liveHints = getLiveOrderHints(watchedValues);
-  const addressMessage = errors.address?.message ?? liveHints.address;
-  const phoneMessage = errors.phone?.message ?? liveHints.phone;
-  const visitSlotMessage = errors.visitSlot?.message ?? liveHints.visitSlot;
-  const notesMessage = errors.notes?.message ?? liveHints.notes;
+  } = useForm({ resolver: zodResolver(createOrderSchema) });
 
   const { mutate: orderAsyncm, isPending, isSuccess } = useSubmitOrder();
-  const onSubmit = async (values: OrderFormValues) => {
+  const onSubmit = async (values: CreateOrderInput) => {
     const order = { ...values, itemId };
     await orderAsyncm(order);
   };
-  if (isSuccess) closeForm?.();
+  useEffect(() => {
+    if (isSuccess) closeForm?.();
+  }, [closeForm, isSuccess]);
   return (
     <div className="fixed inset-1 z-50 flex items-center justify-center bg-black/60 backdrop-blur-2xl p-4">
       <div className="w-full text-start max-w-xl rounded-2xl border border-(--border-color) bg-(--card-surface) p-6 text-(--text-primary)">
@@ -61,11 +57,11 @@ function ConfirmServiceOrderModal() {
               {...register("address")}
               className="w-full rounded-xl border border-(--border-color) bg-(--bg-canvas) px-4 py-2.5 text-sm text-(--text-primary) outline-none focus:border-(--BrandEmerald-Color)"
             />
-            {addressMessage && (
-              <span className="text-(--error-color) text-xs">
-                {addressMessage}
-              </span>
-            )}
+            <OrderFieldFeedback
+              control={control}
+              name="address"
+              error={errors.address}
+            />
           </div>
           <div>
             <label className="mb-1.5 block text-xs text-(--text-muted)">
@@ -78,11 +74,11 @@ function ConfirmServiceOrderModal() {
               {...register("phone")}
               className="w-full rounded-xl border border-(--border-color) bg-(--bg-canvas) px-4 py-2.5 text-sm text-(--text-primary) outline-none focus:border-(--BrandEmerald-Color)"
             />
-            {phoneMessage && (
-              <span className="text-(--error-color) text-xs">
-                {phoneMessage}
-              </span>
-            )}
+            <OrderFieldFeedback
+              control={control}
+              name="phone"
+              error={errors.phone}
+            />
           </div>
           <div>
             <label className="mb-1.5 block text-xs text-(--text-muted)">
@@ -94,11 +90,11 @@ function ConfirmServiceOrderModal() {
               {...register("visitSlot")}
               className="w-full rounded-xl border border-(--border-color) bg-(--bg-canvas) px-4 py-2.5 text-sm text-(--text-primary) outline-none focus:border-(--BrandEmerald-Color)"
             ></input>
-            {visitSlotMessage && (
-              <span className="text-(--error-color) text-xs">
-                {visitSlotMessage}
-              </span>
-            )}
+            <OrderFieldFeedback
+              control={control}
+              name="visitSlot"
+              error={errors.visitSlot}
+            />
           </div>
           <div>
             <label className="mb-1.5 block text-xs text-(--text-muted)">
@@ -111,11 +107,11 @@ function ConfirmServiceOrderModal() {
               {...register("notes")}
               className="w-full resize-none rounded-xl border border-(--border-color) bg-(--bg-canvas) px-4 py-2.5 text-sm text-(--text-primary) outline-none focus:border-(--BrandEmerald-Color)"
             />
-            {notesMessage && (
-              <span className="text-(--error-color) text-xs">
-                {notesMessage}
-              </span>
-            )}
+            <OrderFieldFeedback
+              control={control}
+              name="notes"
+              error={errors.notes}
+            />
           </div>
           <div className="flex items-center justify-between rounded-xl border border-(--border-color) bg-(--bg-canvas) px-4 py-3 text-sm">
             <span className="text-(--text-muted)">

@@ -1,4 +1,4 @@
-import type { Control, FieldError } from "react-hook-form";
+import type { Control, FieldError, Path } from "react-hook-form";
 
 export interface profileInterface {
   fullName: string;
@@ -30,4 +30,18 @@ export interface dirtyFieldsInterFace {
   city?: boolean;
   address?: boolean;
   building_details?: boolean;
+}
+export interface orderInterface {
+  address: string;
+  phone: string;
+  visitSlot: string;
+  notes: string;
+}
+
+export type OrderFieldKey = keyof orderInterface;
+
+export interface orderFeedbackProps {
+  control: Control<orderInterface>;
+  name: Path<orderInterface>;
+  error?: FieldError;
 }

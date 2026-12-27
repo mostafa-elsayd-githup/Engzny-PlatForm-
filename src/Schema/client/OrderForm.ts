@@ -24,7 +24,6 @@ export const createOrderSchema = z.object({
   visitSlot: z
     .string()
     .trim()
-    .min(1, "يرجى اختيار موعد الزيارة")
     .refine((val) => hasMeaningfulText(val, 3), "يرجى كتابة موعد زيارة واضح"),
   notes: z
     .string()

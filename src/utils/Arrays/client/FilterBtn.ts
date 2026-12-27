@@ -14,3 +14,10 @@ export const btnList: btnType[] = [
   { text: "مفعّل", filtring: true },
   { text: "غير مفعّل", filtring: false },
 ];
+export const STATUS_FILTER_MAP: Record<string, string | null> = {
+  "الكل": null,
+  "قيد الانتظار": "pending",
+  "جارى التنفيذ": "in_progress",
+  "مكتمل": "completed",
+  "ملغى": "cancelled",
+};

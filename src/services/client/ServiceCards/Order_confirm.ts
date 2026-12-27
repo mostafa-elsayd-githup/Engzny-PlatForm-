@@ -1,7 +1,21 @@
 import { supabase } from "../../../supabase/supabaseClient";
-import type { OrderFormValues } from "../../../Types/cliient/orderFormInterFace";
+import type { CreateOrderInput } from "../../../Types/cliient/orderFormInterFace";
 
-export const orderConfirm = async (order: OrderFormValues) => {
+const getOrderPrice = async (order: CreateOrderInput) => {
+  const { data, error } = await supabase
+    .from("services")
+    .select("category, price")
+    .eq("id", order.itemId)
+    .single();
+
+  if (error) {
+    throw new Error(error.message);
+  }
+  return data;
+};
+export const orderConfirm = async (order: CreateOrderInput) => {
+  const orderprice = await getOrderPrice(order);
+
   const { data, error } = await supabase
     .from("orders")
     .insert({
@@ -10,6 +24,8 @@ export const orderConfirm = async (order: OrderFormValues) => {
       notes: order.notes,
       visitSlot: order.visitSlot,
       service_id: order.itemId,
+      category: orderprice?.category,
+      price: orderprice?.price,
       status: "pending",
     })
     .select("*")

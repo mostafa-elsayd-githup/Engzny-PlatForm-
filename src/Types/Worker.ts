@@ -47,3 +47,16 @@ export interface WorkerFormInputType {
     | "provider-age"
     | "provider-phone";
 }
+export interface WorkerOrderCardProps {
+  id: string;
+  number: number;
+  address: string;
+  phone?: string;
+  visitSlot: string;
+  creatTime: string;
+  category: string;
+  notes: string;
+  price: string;
+  onAccept?: (id: string) => void;
+  loader?: boolean;
+}

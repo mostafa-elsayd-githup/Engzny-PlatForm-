@@ -51,12 +51,14 @@ export interface WorkerOrderCardProps {
   id: string;
   number: number;
   address: string;
-  phone?: string;
+  phone: string;
   visitSlot: string;
   creatTime: string;
   category: string;
   notes: string;
   price: string;
   onAccept?: (id: string) => void;
-  loader?: boolean;
+  onCancel?: (id: string) => void;
+  cancelLoader: boolean;
+  complitedLoader: boolean;
 }

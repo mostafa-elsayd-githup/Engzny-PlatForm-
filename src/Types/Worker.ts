@@ -55,6 +55,7 @@ export interface WorkerOrderCardProps {
   visitSlot: string;
   creatTime: string;
   category: string;
+  completed_at: string;
   notes: string;
   price: string;
   onAccept?: (id: string) => void;
@@ -62,3 +63,7 @@ export interface WorkerOrderCardProps {
   cancelLoader: boolean;
   complitedLoader: boolean;
 }
+export type CompletedOrderRow = Pick<
+  WorkerOrderCardProps,
+  "id" | "notes" | "address" | "price" | "completed_at"
+>;

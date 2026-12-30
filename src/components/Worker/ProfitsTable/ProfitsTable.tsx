@@ -1,45 +1,61 @@
-function ProfitsTable() {
+import {
+  CalendarDays,
+  Clock,
+  MapPin,
+} from "lucide-react";
+import type { CompletedOrderRow } from "../../../Types/Worker";
+import { date, formatTime } from "../../../utils/format";
+import { FormatPrice } from "../../../utils/FormatPrice";
+
+function ProfitsTable({
+  orderNum,
+  notes,
+  address,
+  price,
+  completed_at,
+}: CompletedOrderRow) {
   return (
-      <table className="w-full text-right text-(--text-muted) border-collapse">
-        <thead className="sticky top-0 z-10 bg-(--bg-canvas) text-sm text-(--text-primary)/80 border-b border-(--border-color)">
-          <tr>
-            <th className="py-3.5 px-4 font-medium whitespace-nowrap">
-              رقم الطلب
-            </th>
-            <th className="py-3.5 px-4 font-medium whitespace-nowrap">
-              الخدمه
-            </th>
-            <th className="py-3.5 px-4 font-medium whitespace-nowrap">
-              المنطقة
-            </th>
-            <th className="py-3.5 px-4 font-medium whitespace-nowrap">
-              المستحقات
-            </th>
-            <th className="py-3.5 px-4 font-medium whitespace-nowrap">
-              الحالة
-            </th>
-          </tr>
-        </thead>
+    
+    <tbody className="divide-y divide-(--border-color)/60">
+      <tr className="group transition-colors hover:bg-(--BrandEmerald-Color)/5">
+        <td className="px-5 py-4 whitespace-nowrap">- {orderNum}</td>
+        <td className="px-5 py-4">
+          <p
+            title={notes}
+            className="line-clamp-2 max-w-64 leading-6 font-semibold text-(--text-primary)"
+          >
+            {notes}
+          </p>
+        </td>
 
-        <tbody className="divide-y divide-x divide-(--border-color) text-sm">
-          <tr className="hover:bg-(--text-primary)/5 transition-colors">
-            <td className="py-4 px-4 font-semibold whitespace-nowrap">#1</td>
-            <td className="py-4 px-4 whitespace-nowrap text-xs">
-              صيانة تكييف سبليت 2.25 حصان
-            </td>
-            <td className="py-4 px-4 whitespace-nowrap">
-              <div className="font-medium">المعادي، شارع 9</div>
-            </td>
-            <td className="py-4 px-4 whitespace-nowrap">450 ج.م</td>
-            <td className="py-4 px-4 whitespace-nowrap">
-              <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-(--iconRate-color)/10 text-(--iconRate-color) border border-amber-500/20">
-                جاري التنفيذ
-              </span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+        <td className="px-5 py-4">
+          <div className="flex items-center gap-2 text-xs">
+            <MapPin
+              size={14}
+              className="shrink-0 text-(--BrandEmerald-Color)"
+            />
+            <span title={address} className="line-clamp-2 max-w-56 leading-5">
+              {address}
+            </span>
+          </div>
+        </td>
 
+        <td className="px-5 py-4 font-extrabold whitespace-nowrap text-(--BrandEmerald-Color)">
+          {FormatPrice(Number(price))}
+        </td>
+
+        <td className="px-5 py-4 whitespace-nowrap">
+          <p className="flex items-center gap-1 text-xs font-medium text-(--text-primary)">
+            <CalendarDays size={14} className="shrink-0 text-(--BrandEmerald-Color)" />
+            {date(completed_at)}
+          </p>
+          <p className="mt-1 flex items-center gap-1.5 text-sm">
+            <Clock size={12} className="shrink-0 text-(--BrandEmerald-Color)" />
+            {formatTime(completed_at)}
+          </p>
+        </td>
+      </tr>
+    </tbody>
   );
 }
 

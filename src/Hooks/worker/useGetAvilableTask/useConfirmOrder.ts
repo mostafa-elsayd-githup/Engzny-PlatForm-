@@ -11,6 +11,7 @@ export const useConfirmOrder = () => {
     mutationFn: (orderId: string) => updateOrder(orderId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["avilbletasks"] });
+      queryClient.invalidateQueries({ queryKey: ["ordercount"] });
       successMessage(
         "تم قبول المهمه",
         createElement(CircleCheckBig, { className: "w-4 h-4" }),

@@ -8,9 +8,10 @@ export const useCancelOrder = () => {
   const queryclient = useQueryClient();
   return useMutation({
     mutationFn: (orderId: string) => cancelOrder(orderId),
-    
+
     onSuccess: () => {
       queryclient.invalidateQueries({ queryKey: ["pendingorder"] });
+      queryclient.invalidateQueries({ queryKey: ["ordercount"] });
     },
 
     onError: (error) => {

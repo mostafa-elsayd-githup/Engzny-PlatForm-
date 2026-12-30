@@ -1,17 +1,28 @@
-import { Star, TableProperties, TrendingUp, Users2 } from "lucide-react";
+import {
+  Star,
+  TableProperties,
+  TrendingUp,
+  Users2,
+} from "lucide-react";
 import type { PlatformStatisticsPropType } from "../../../Types/PlatformStatisticsList";
 
-export const PlatformStatisticsList: PlatformStatisticsPropType[] = [
+export type StatKey = "pendingOrders" | "activeWorkers" | "revenue" | "rating";
+
+export const PlatformStatisticsList: Array<
+  PlatformStatisticsPropType & { key: StatKey }
+> = [
   {
     id: 1,
+    key: "pendingOrders",
     icon: TableProperties,
     someTitle: "هذا الشهر 12%+",
-    mainTitle: "اجمالى طلبات الشبكه",
-    rating: "1000",
+    mainTitle: "طلبات بانتظار فني",
+    rating: "0",
     color: "--iconList-color",
   },
   {
     id: 2,
+    key: "activeWorkers",
     icon: Users2,
     someTitle: "من أصل 49 فني",
     mainTitle: "الفنيون النشطون الآن",
@@ -20,6 +31,7 @@ export const PlatformStatisticsList: PlatformStatisticsPropType[] = [
   },
   {
     id: 3,
+    key: "revenue",
     icon: TrendingUp,
     someTitle: "+24% نمو",
     mainTitle: "إجمالي الإيرادات (MRR)",
@@ -28,6 +40,7 @@ export const PlatformStatisticsList: PlatformStatisticsPropType[] = [
   },
   {
     id: 4,
+    key: "rating",
     icon: Star,
     someTitle: "ممتاز جدا",
     mainTitle: "معدل تقييم الخدمة",
@@ -35,10 +48,10 @@ export const PlatformStatisticsList: PlatformStatisticsPropType[] = [
     color: "--BrandEmerald-Color",
   },
 ];
-  export const specialty = [
-    "تكييفات",
-    "كهرباء",
-    "سباكة",
-    "نجارة وألوميتال",
-    "أجهزة منزلية",
-  ];
+export const specialty = [
+  "تكييفات",
+  "كهرباء",
+  "سباكة",
+  "نجارة وألوميتال",
+  "أجهزة منزلية",
+];

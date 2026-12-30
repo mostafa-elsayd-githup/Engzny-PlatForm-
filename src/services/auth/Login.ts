@@ -7,18 +7,36 @@ export const login = async (loginData: LoginFormInputs) => {
       email: loginData.email.trim(),
       password: loginData.password,
     });
+
   if (loginError) {
     throw new Error(loginError.message);
   }
-  if (authData) {
-    const { data: profile, error: ProfileError } = await supabase
+
+  if (authData.user) {
+    const { data: profile, error: profileError } = await supabase
       .from("profiles")
       .select("role")
       .eq("id", authData.user.id)
       .single();
-    if (ProfileError || !profile?.role) {
-      throw new Error(ProfileError?.message || "تعذّر جلب صلاحيات المستخدم");
+
+    if (profileError || !profile?.role) {
+      throw new Error(profileError?.message || "تعذّر جلب صلاحيات المستخدم");
     }
+
+    if (profile.role === "worker") {
+      const { error: presenceError } = await supabase
+        .from("profiles")
+        .update({
+          is_online: true,
+          last_seen_at: new Date().toISOString(),
+        })
+        .eq("id", authData.user.id);
+
+      if (presenceError) {
+        console.error("تعذر تحديث حالة تواجد الفني:", presenceError.message);
+      }
+    }
+
     return profile.role;
   }
 };

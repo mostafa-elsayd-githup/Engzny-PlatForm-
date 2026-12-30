@@ -11,6 +11,7 @@ export const useComplitedOrder = () => {
 
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["pendingorder"] });
+      queryClient.invalidateQueries({ queryKey: ["revenues"] });
     },
 
     onError: (error) => {
